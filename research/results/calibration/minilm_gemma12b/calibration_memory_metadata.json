@@ -1,0 +1,80 @@
+{
+  "experiment": "phase2_minilm_embedding_space_retrieval_gain_calibration",
+  "generated_utc": "2026-11-12T23:36:05.734774+00:00",
+  "git_branch": "suzyhuang",
+  "git_commit": "71fa19bcc2afa48b477f8e5eb9944482d9429041",
+  "python": "3.12.13",
+  "packages": {
+    "torch": "2.15.0",
+    "transformers": "4.57.6",
+    "sentence-transformers": "5.1.2",
+    "huggingface-hub": "0.36.2",
+    "numpy": "2.5.4",
+    "scikit-learn": "1.7.2",
+    "scipy": "1.18.1"
+  },
+  "encoder": {
+    "encoder_model_id": "sentence-transformers/all-MiniLM-L6-v2",
+    "encoder_revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+    "embedding_dimensions": 384,
+    "normalization": "L2",
+    "input": "question_text_only",
+    "device": "cpu",
+    "split_counts": {
+      "calibration": 50,
+      "validation": 25,
+      "test": 150
+    },
+    "encoding_audit": {
+      "encode_seconds": {
+        "calibration": 0.16969062527641654,
+        "validation": 0.029305208008736372,
+        "test": 0.13376637501642108
+      },
+      "repeat_max_abs_diff": {
+        "calibration": 0.0,
+        "validation": 0.0,
+        "test": 0.0
+      }
+    }
+  },
+  "target_model_alias": "gemma-small",
+  "target_model_id": "google/gemma-4-12B-it-qat-w4a16-ct",
+  "calibration_records": 50,
+  "f1_evaluator": "canonical validated E1 HotpotQA answer F1/EM artifacts",
+  "distance": "cosine",
+  "source_sha256": {
+    "ab_results": "a85fd6875761c2db02276e9214e94026aeb4886ddf45a82d7cd311e8c54a03a1",
+    "c_results": "c7104a61d23ada535605527ae120a0a85ee5dcf62d21dff8cc2b1070719ac193",
+    "paired_abc": "b8c9b5e71cfee81233fc3fb857b01008c299ce6cdd8027f6234c619f4a02510b",
+    "split_metadata": "725ff6f37647cb511897395ce9420f2738bb872201109e165f5065a6a38ee6f6",
+    "inference_calibration": "0917e208cdaea7a429e3f922a12557c93982ccf1b1a1ab83f89df3ae67e9f585",
+    "inference_validation": "bcffb56de3a6b15eb0b138c0c007ce320334b0c1749c634e293058f1e8f5bbe1",
+    "inference_test": "39383a6c70643e2465a65eea19e96714c0695f5a0fe9e7d18e7a1262ddc12c1f"
+  },
+  "source_sha256_after": {
+    "ab_results": "a85fd6875761c2db02276e9214e94026aeb4886ddf45a82d7cd311e8c54a03a1",
+    "c_results": "c7104a61d23ada535605527ae120a0a85ee5dcf62d21dff8cc2b1070719ac193",
+    "paired_abc": "b8c9b5e71cfee81233fc3fb857b01008c299ce6cdd8027f6234c619f4a02510b",
+    "split_metadata": "725ff6f37647cb511897395ce9420f2738bb872201109e165f5065a6a38ee6f6",
+    "inference_calibration": "0917e208cdaea7a429e3f922a12557c93982ccf1b1a1ab83f89df3ae67e9f585",
+    "inference_validation": "bcffb56de3a6b15eb0b138c0c007ce320334b0c1749c634e293058f1e8f5bbe1",
+    "inference_test": "39383a6c70643e2465a65eea19e96714c0695f5a0fe9e7d18e7a1262ddc12c1f"
+  },
+  "split_manifest_sha256": {
+    "calibration": "0917e208cdaea7a429e3f922a12557c93982ccf1b1a1ab83f89df3ae67e9f585",
+    "validation": "bcffb56de3a6b15eb0b138c0c007ce320334b0c1749c634e293058f1e8f5bbe1",
+    "test": "39383a6c70643e2465a65eea19e96714c0695f5a0fe9e7d18e7a1262ddc12c1f"
+  },
+  "leakage_boundary": "question-only embeddings; predict before outcome lookup",
+  "private_answer_record_sha256": {
+    "ab_results": "38c4843b2c42d3e56132fc9f71582709cf5f3319b4cbccc67b02529139cd3022",
+    "c_results": "8c257f4e35e24ab08355463f7cf0bcde62155fa3b39571d5cb22ed6d579054ed",
+    "paired_abc": "b8c9b5e71cfee81233fc3fb857b01008c299ce6cdd8027f6234c619f4a02510b",
+    "split_metadata": "725ff6f37647cb511897395ce9420f2738bb872201109e165f5065a6a38ee6f6",
+    "inference_calibration": "0917e208cdaea7a429e3f922a12557c93982ccf1b1a1ab83f89df3ae67e9f585",
+    "inference_validation": "bcffb56de3a6b15eb0b138c0c007ce320334b0c1749c634e293058f1e8f5bbe1",
+    "inference_test": "39383a6c70643e2465a65eea19e96714c0695f5a0fe9e7d18e7a1262ddc12c1f"
+  },
+  "answer_text_redacted_for_public_copy": true
+}

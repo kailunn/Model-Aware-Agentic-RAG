@@ -1,0 +1,26 @@
+{
+  "seed": 4812026,
+  "resamples": 2000,
+  "method": "paired question-level percentile bootstrap",
+  "vs_A": {
+    "mean_difference": 0.19906666666666667,
+    "ci95_percentile": [
+      0.11393333333333333,
+      0.2801449999999999
+    ]
+  },
+  "vs_B": {
+    "mean_difference": 0.20400000000000001,
+    "ci95_percentile": [
+      0.13938666666666666,
+      0.2666816666666666
+    ]
+  },
+  "vs_C": {
+    "mean_difference": 0.005666666666666667,
+    "ci95_percentile": [
+      -0.014333333333333333,
+      0.025666666666666667
+    ]
+  }
+}

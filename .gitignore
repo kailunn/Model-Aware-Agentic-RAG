@@ -1,0 +1,53 @@
+# Local environments and Python artifacts
+.venv*/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Credentials and local configuration
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+secrets.*
+
+# Downloaded model weights and caches
+.calibration-cache/
+.cache/
+hf_cache/
+huggingface_cache/
+*.safetensors
+*.ckpt
+*.pt
+*.pth
+
+# Large upstream corpora, archives, and local search-engine state
+adaptive-rag/data.tar.gz
+adaptive-rag/processed_data.tar.gz
+adaptive-rag/predictions.tar.gz
+adaptive-rag/processed_data/
+adaptive-rag/predictions/
+research/artifacts/elasticsearch/
+*.snapshot
+
+# Generated Gemma answer text is excluded pending redistribution approval.
+research/results/hotpotqa_v1/gemma12b/results.jsonl
+research/results/hotpotqa_v1/gemma12b/strategy_c/results.jsonl
+research/results/hotpotqa_v1/gemma31b/results.jsonl
+research/results/hotpotqa_v1/gemma31b/strategy_c/results.jsonl
+
+# LaTeX build products
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.lof
+*.lot
+*.out
+*.synctex.gz
+*.toc

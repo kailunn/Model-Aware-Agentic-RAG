@@ -1,0 +1,101 @@
+{
+  "generated_utc": "2026-11-11T09:17:09.226607+00:00",
+  "validation": {
+    "generated_utc": "2026-11-11T09:17:09.224506+00:00",
+    "completed": 225,
+    "expected": 225,
+    "counts": {
+      "calibration": {
+        "completed": 50,
+        "expected": 50,
+        "missing": 0
+      },
+      "validation": {
+        "completed": 25,
+        "expected": 25,
+        "missing": 0
+      },
+      "test": {
+        "completed": 150,
+        "expected": 150,
+        "missing": 0
+      }
+    },
+    "failed_attempts": 0,
+    "missing": [],
+    "unexpected": [],
+    "duplicates": [],
+    "invalid": [],
+    "valid": true
+  },
+  "by_split": {
+    "calibration": {
+      "records": 50,
+      "mean_f1": 0.41480000000000006,
+      "mean_exact_match": 0.34,
+      "mean_latency_seconds": 18.146942985800003,
+      "mean_retrieval_calls": 9.84,
+      "mean_retrieval_iterations": 9.84,
+      "mean_llm_api_calls": 10.84,
+      "llm_api_calls": 542,
+      "retrieval_calls": 492,
+      "retrieval_iterations": 492,
+      "input_tokens": 1651905,
+      "output_tokens": 18028,
+      "total_tokens": 1669933,
+      "latency_seconds": 907.3471492900002,
+      "retries": 0
+    },
+    "validation": {
+      "records": 25,
+      "mean_f1": 0.48720000000000013,
+      "mean_exact_match": 0.4,
+      "mean_latency_seconds": 17.24606764015998,
+      "mean_retrieval_calls": 10.0,
+      "mean_retrieval_iterations": 10.0,
+      "mean_llm_api_calls": 11.0,
+      "llm_api_calls": 275,
+      "retrieval_calls": 250,
+      "retrieval_iterations": 250,
+      "input_tokens": 831125,
+      "output_tokens": 9253,
+      "total_tokens": 840378,
+      "latency_seconds": 431.1516910039994,
+      "retries": 0
+    },
+    "test": {
+      "records": 150,
+      "mean_f1": 0.3909333333333333,
+      "mean_exact_match": 0.28,
+      "mean_latency_seconds": 17.865441538073355,
+      "mean_retrieval_calls": 9.486666666666666,
+      "mean_retrieval_iterations": 9.486666666666666,
+      "mean_llm_api_calls": 10.486666666666666,
+      "llm_api_calls": 1573,
+      "retrieval_calls": 1423,
+      "retrieval_iterations": 1423,
+      "input_tokens": 4778116,
+      "output_tokens": 50442,
+      "total_tokens": 4828558,
+      "latency_seconds": 2679.8162307110033,
+      "retries": 1
+    }
+  },
+  "overall": {
+    "records": 225,
+    "mean_f1": 0.40693333333333337,
+    "mean_exact_match": 0.30666666666666664,
+    "mean_latency_seconds": 17.85917809335557,
+    "mean_retrieval_calls": 9.622222222222222,
+    "mean_retrieval_iterations": 9.622222222222222,
+    "mean_llm_api_calls": 10.622222222222222,
+    "llm_api_calls": 2390,
+    "retrieval_calls": 2165,
+    "retrieval_iterations": 2165,
+    "input_tokens": 7261146,
+    "output_tokens": 77723,
+    "total_tokens": 7338869,
+    "latency_seconds": 4018.315071005003,
+    "retries": 1
+  }
+}

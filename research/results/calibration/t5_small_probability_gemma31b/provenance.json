@@ -1,0 +1,39 @@
+{
+  "base_model": "google-t5/t5-small",
+  "base_revision": "df1b051c49625cf57a3d0d8d3863ed4d13564fe4",
+  "silver_variant": "flan_t5_xxl",
+  "target_model_id": "google/gemma-4-31B-it-qat-w4a16-ct",
+  "python": "3.12.13",
+  "torch": "2.15.0",
+  "transformers": "4.57.6",
+  "sentencepiece": "0.2.3",
+  "platform": "macOS-26.5.2-arm64-arm-64bit",
+  "device": "cpu",
+  "source_sha256": {
+    "archive": "9c044a3977460040f9cf88128713718f036e551a9571bd4cd7df2861a28c0902",
+    "ab_results": "e93623c40767fd693f843953fe6d1860bfb52e4b4bc9baaab0affff79719899b",
+    "c_results": "557bc3e0d5886de093eeda61376dbad98f1f5e6f9519ae1ff0b3293b5433533a",
+    "paired_abc": "90cc44d5ba2302fd0e0e51e78c77aca4ca84abfeff08aa0c061a863f78052449",
+    "split_metadata": "725ff6f37647cb511897395ce9420f2738bb872201109e165f5065a6a38ee6f6",
+    "inference_calibration": "0917e208cdaea7a429e3f922a12557c93982ccf1b1a1ab83f89df3ae67e9f585",
+    "inference_validation": "bcffb56de3a6b15eb0b138c0c007ce320334b0c1749c634e293058f1e8f5bbe1",
+    "inference_test": "39383a6c70643e2465a65eea19e96714c0695f5a0fe9e7d18e7a1262ddc12c1f"
+  },
+  "source_sha256_after": {
+    "archive": "9c044a3977460040f9cf88128713718f036e551a9571bd4cd7df2861a28c0902",
+    "ab_results": "e93623c40767fd693f843953fe6d1860bfb52e4b4bc9baaab0affff79719899b",
+    "c_results": "557bc3e0d5886de093eeda61376dbad98f1f5e6f9519ae1ff0b3293b5433533a",
+    "paired_abc": "90cc44d5ba2302fd0e0e51e78c77aca4ca84abfeff08aa0c061a863f78052449",
+    "split_metadata": "725ff6f37647cb511897395ce9420f2738bb872201109e165f5065a6a38ee6f6",
+    "inference_calibration": "0917e208cdaea7a429e3f922a12557c93982ccf1b1a1ab83f89df3ae67e9f585",
+    "inference_validation": "bcffb56de3a6b15eb0b138c0c007ce320334b0c1749c634e293058f1e8f5bbe1",
+    "inference_test": "39383a6c70643e2465a65eea19e96714c0695f5a0fe9e7d18e7a1262ddc12c1f"
+  },
+  "training": null,
+  "evaluation_status": "COMPLETE",
+  "private_answer_record_sha256": {
+    "ab_results": "7279f72b8e1c58481eb3f228dbf1c7aeba1eafe26bd8b8e328a91095d638d0c6",
+    "c_results": "712e7ff478f6f38538b33f4f6518bf0bb9bc77ff12c164dd97bdcfaf341e7243"
+  },
+  "answer_text_redacted_for_public_copy": true
+}

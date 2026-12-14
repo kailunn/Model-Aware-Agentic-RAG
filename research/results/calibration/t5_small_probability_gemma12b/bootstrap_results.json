@@ -1,0 +1,112 @@
+{
+  "seed": 4812026,
+  "resamples": 2000,
+  "method": "paired question-level percentile bootstrap",
+  "comparisons": {
+    "T5-Small Direct Router minus Always A": {
+      "mean_difference": 0.1264,
+      "ci95_percentile": [
+        0.05066333333333333,
+        0.20233666666666666
+      ]
+    },
+    "T5-Small Direct Router minus Always B": {
+      "mean_difference": 0.037533333333333335,
+      "ci95_percentile": [
+        -0.013608333333333333,
+        0.08860333333333331
+      ]
+    },
+    "T5-Small Direct Router minus Always C": {
+      "mean_difference": -0.02526666666666667,
+      "ci95_percentile": [
+        -0.08786666666666666,
+        0.03640333333333331
+      ]
+    },
+    "T5-Small Direct Router minus MiniLM-KNN": {
+      "mean_difference": 0.011199999999999996,
+      "ci95_percentile": [
+        -0.04893666666666667,
+        0.07026999999999999
+      ]
+    },
+    "T5-Small Direct Router minus T5-Small Probability-KNN": {
+      "mean_difference": -0.02206666666666667,
+      "ci95_percentile": [
+        -0.08140333333333333,
+        0.04020166666666665
+      ]
+    },
+    "T5-Small Probability-KNN minus Always A": {
+      "mean_difference": 0.1484666666666667,
+      "ci95_percentile": [
+        0.06132833333333333,
+        0.23470333333333315
+      ]
+    },
+    "T5-Small Probability-KNN minus Always B": {
+      "mean_difference": 0.05959999999999999,
+      "ci95_percentile": [
+        0.002663333333333333,
+        0.11900000000000001
+      ]
+    },
+    "T5-Small Probability-KNN minus Always C": {
+      "mean_difference": -0.0031999999999999997,
+      "ci95_percentile": [
+        -0.02,
+        0.0104
+      ]
+    },
+    "T5-Small Probability-KNN minus MiniLM-KNN": {
+      "mean_difference": 0.03326666666666667,
+      "ci95_percentile": [
+        -0.0028033333333333335,
+        0.07239999999999999
+      ]
+    },
+    "T5-Small Probability-KNN minus T5-Small Direct Router": {
+      "mean_difference": 0.02206666666666667,
+      "ci95_percentile": [
+        -0.040201666666666656,
+        0.08140333333333331
+      ]
+    },
+    "MiniLM-KNN minus Always A": {
+      "mean_difference": 0.11519999999999998,
+      "ci95_percentile": [
+        0.034723333333333335,
+        0.195205
+      ]
+    },
+    "MiniLM-KNN minus Always B": {
+      "mean_difference": 0.026333333333333337,
+      "ci95_percentile": [
+        -0.029611666666666668,
+        0.08362166666666655
+      ]
+    },
+    "MiniLM-KNN minus Always C": {
+      "mean_difference": -0.03646666666666667,
+      "ci95_percentile": [
+        -0.07607,
+        0.000339999999999961
+      ]
+    },
+    "MiniLM-KNN minus T5-Small Direct Router": {
+      "mean_difference": -0.011199999999999996,
+      "ci95_percentile": [
+        -0.07027,
+        0.04893666666666665
+      ]
+    },
+    "MiniLM-KNN minus T5-Small Probability-KNN": {
+      "mean_difference": -0.03326666666666667,
+      "ci95_percentile": [
+        -0.07239999999999999,
+        0.0028033333333333157
+      ]
+    }
+  }
+}

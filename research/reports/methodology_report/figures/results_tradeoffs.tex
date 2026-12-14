@@ -1,0 +1,63 @@
+\begin{tikzpicture}
+\pgfplotsset{
+  tradeaxis/.style={
+    width=0.48\linewidth,height=4.05cm,
+    grid=major,grid style={gray!18},
+    tick label style={font=\scriptsize},label style={font=\scriptsize},
+    title style={font=\small\bfseries},
+    clip=false,
+  },
+  resultpoint/.style={only marks,mark size=2.5pt},
+}
+\definecolor{cA}{RGB}{90,90,90}
+\definecolor{cB}{RGB}{35,120,180}
+\definecolor{cC}{RGB}{190,75,55}
+\definecolor{cD}{RGB}{65,155,95}
+\definecolor{cM}{RGB}{125,75,170}
+\definecolor{cP}{RGB}{225,145,35}
+
+\begin{axis}[tradeaxis,name=l12,title={Gemma 12B: F1 vs. cached latency},
+  xlabel={},ylabel={Answer F1 (\%)},
+  xmin=0.5,xmax=19.3,ymin=21.5,ymax=41.3]
+  \addplot[resultpoint,mark=*,cA] coordinates {(1.73,23.93)} node[above,font=\tiny]{A};
+  \addplot[resultpoint,mark=square*,cB] coordinates {(1.88,32.81)} node[above,font=\tiny]{B};
+  \addplot[resultpoint,mark=triangle*,cC] coordinates {(17.87,39.09)} node[above,font=\tiny]{C};
+  \addplot[resultpoint,mark=diamond*,cD] coordinates {(5.32,36.57)} node[above,font=\tiny]{Direct};
+  \addplot[resultpoint,mark=pentagon*,cM] coordinates {(12.60,35.45)} node[below,font=\tiny]{MiniLM};
+  \addplot[resultpoint,mark=star,cP] coordinates {(16.18,38.77)} node[below,font=\tiny]{T5-KNN};
+\end{axis}
+\begin{axis}[tradeaxis,at={(l12.east)},anchor=west,xshift=0.045\linewidth,
+  title={Gemma 31B: F1 vs. cached latency},
+  xlabel={},ylabel={},
+  xmin=0.5,xmax=22.5,ymin=31.5,ymax=55.5]
+  \addplot[resultpoint,mark=*,cA] coordinates {(1.68,34.02)} node[above,font=\tiny]{A};
+  \addplot[resultpoint,mark=square*,cB] coordinates {(1.99,33.53)} node[below,font=\tiny]{B};
+  \addplot[resultpoint,mark=triangle*,cC] coordinates {(21.02,53.36)} node[below,font=\tiny]{C};
+  \addplot[resultpoint,mark=diamond*,cD] coordinates {(5.66,41.80)} node[above,font=\tiny]{Direct};
+  \addplot[resultpoint,mark=pentagon*,cM] coordinates {(20.09,53.93)} node[above,font=\tiny]{MiniLM};
+  \addplot[resultpoint,mark=star,cP] coordinates {(15.87,52.06)} node[below,font=\tiny]{T5-KNN};
+\end{axis}
+
+\begin{axis}[tradeaxis,name=r12,at={(l12.south)},anchor=north,yshift=-1.25cm,
+  title={Gemma 12B: F1 vs. retrieval},
+  xlabel={Mean retrieval calls},ylabel={Answer F1 (\%)},
+  xmin=-0.4,xmax=10.2,ymin=21.5,ymax=41.3]
+  \addplot[resultpoint,mark=*,cA] coordinates {(0,23.93)} node[right,font=\tiny]{A};
+  \addplot[resultpoint,mark=square*,cB] coordinates {(1,32.81)} node[above,font=\tiny]{B};
+  \addplot[resultpoint,mark=triangle*,cC] coordinates {(9.49,39.09)} node[above,font=\tiny]{C};
+  \addplot[resultpoint,mark=diamond*,cD] coordinates {(2.65,36.57)} node[above,font=\tiny]{Direct};
+  \addplot[resultpoint,mark=pentagon*,cM] coordinates {(6.67,35.45)} node[below,font=\tiny]{MiniLM};
+  \addplot[resultpoint,mark=star,cP] coordinates {(8.48,38.77)} node[below,font=\tiny]{T5-KNN};
+\end{axis}
+\begin{axis}[tradeaxis,at={(r12.east)},anchor=west,xshift=0.045\linewidth,
+  title={Gemma 31B: F1 vs. retrieval},
+  xlabel={Mean retrieval calls},ylabel={},
+  xmin=-0.35,xmax=8.35,ymin=31.5,ymax=55.5]
+  \addplot[resultpoint,mark=*,cA] coordinates {(0,34.02)} node[above,font=\tiny]{A};
+  \addplot[resultpoint,mark=square*,cB] coordinates {(1,33.53)} node[below,font=\tiny]{B};
+  \addplot[resultpoint,mark=triangle*,cC] coordinates {(7.72,53.36)} node[below,font=\tiny]{C};
+  \addplot[resultpoint,mark=diamond*,cD] coordinates {(2.31,41.80)} node[above,font=\tiny]{Direct};
+  \addplot[resultpoint,mark=pentagon*,cM] coordinates {(7.26,53.93)} node[above,font=\tiny]{MiniLM};
+  \addplot[resultpoint,mark=star,cP] coordinates {(5.45,52.06)} node[below,font=\tiny]{T5-KNN};
+\end{axis}
+\end{tikzpicture}

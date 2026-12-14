@@ -1,0 +1,310 @@
+\documentclass[10pt]{article}
+
+\usepackage[letterpaper,margin=0.68in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[hidelinks]{hyperref}
+\usepackage{url}
+
+\usetikzlibrary{arrows.meta,backgrounds,calc,fit,positioning,shapes.geometric}
+\pgfplotsset{compat=1.18}
+\captionsetup{font=small,labelfont=bf,skip=4pt}
+\setlength{\parindent}{1em}
+\setlength{\parskip}{0.15em}
+\setlength{\textfloatsep}{8pt plus 2pt minus 2pt}
+\setlength{\floatsep}{8pt plus 2pt minus 2pt}
+\setlist{nosep,leftmargin=1.35em}
+\newcommand{\strategyA}{\textsf{A}}
+\newcommand{\strategyB}{\textsf{B}}
+\newcommand{\strategyC}{\textsf{C}}
+\newcommand{\method}{Model-Aware Retrieval Gain Calibration with Frozen Question Representations}
+\newcommand{\embedcal}{Embedding-Space Gain Calibration}
+\newcommand{\probcal}{Probability-Space Gain Calibration}
+
+\title{\vspace{-1.2em}\textbf{Model-Aware Agentic RAG: Training-Free Retrieval Routing Across LLMs}}
+\author{CPSC 481 Research Methodology Report}
+\date{November 2026}
+
+\begin{document}
+\maketitle
+\vspace{-1.5em}
+
+\begin{abstract}
+Retrieval can improve an answer, waste computation, or distract a language model; which outcome occurs depends on both the question and the target model. We study \method{} for choosing among no retrieval, single-step retrieval, and iterative retrieval. Two implementations share the same target-model-specific gain-regression algorithm: \embedcal{} uses frozen 384-dimensional MiniLM embeddings, while \probcal{} uses three normalized candidate-label scores from a fine-tuned and frozen HotpotQA-only T5-Small classifier. Small model-specific memories store observed retrieval gains for calibration questions, and $K$-nearest-neighbor (KNN) regression estimates the expected gain of each action for an unseen question. Adaptation changes the memory, not either encoder. This report documents provenance, leakage controls, the frozen protocol, and cached offline evaluations on Gemma 12B and Gemma 31B. The results characterize representation choice and quality--efficiency trade-offs without claiming universal superiority.
+\end{abstract}
+
+\section{Motivation and scope}
+Retrieval-augmented generation (RAG) supplements parametric knowledge with external evidence \citep{lewis2020rag}. A fixed retrieval policy is nevertheless inefficient: easy questions may need no evidence, one-hop questions may need one retrieval, and multi-hop questions may require retrieval interleaved with reasoning. Adaptive-RAG formalizes this choice as question-complexity classification and routes among increasingly expensive strategies \citep{jeong2024adaptiverag}. Importantly, its documented implementation \emph{does} account for downstream-model differences: it constructs model-specific silver supervision from each downstream LLM's strategy outcomes and trains separate classifiers. Our study does not claim that Adaptive-RAG ignores target models or that retraining is unavoidable in every conceivable deployment.
+
+We investigate a different adaptation question: \emph{instead of fine-tuning a new strategy classifier for each target LLM, can one frozen classifier representation be reused while a small amount of target-model-specific outcome data calibrates retrieval decisions?} Question complexity and a discrete cheapest-success label are not identical to retrieval utility. Two LLMs may differ in parametric knowledge, reasoning, context use, and susceptibility to distracting passages; consequently, the same action can yield different continuous F1 gains.
+
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{@{}p{0.22\linewidth}p{0.34\linewidth}p{0.36\linewidth}@{}}
+\toprule
+Component & Original Adaptive-RAG implementation & This study \\
+\midrule
+Strategy supervision & Downstream-model-specific strategy-success labels & Released FLAN-T5-XXL labels for one shared T5; no labels for MiniLM \\
+Question representation & T5-Large classifier & Frozen T5-Small scores or frozen MiniLM embeddings \\
+Training scope & Multiple QA datasets; silver plus binary label sources & HotpotQA silver labels only \\
+Target-model adaptation & Separately trained model-specific classifiers & Frozen classifier plus\newline target-specific gain memory \\
+Routing target & Discrete A/B/C strategy label & Estimated target-model-relative downstream F1 gains \\
+\bottomrule
+\end{tabular}
+\caption{Methodological distinction. This comparison describes the released implementation, not a claim that the original framework cannot support other deployment choices.}
+\label{tab:method-difference}
+\end{table}
+
+We propose \method. \emph{Our contribution is a target-LLM adaptation mechanism that reuses frozen question representations and estimates target-specific continuous retrieval gains from a small calibration set, rather than fine-tuning a new strategy classifier for each target model.} We implement it in two feature spaces: 384-dimensional frozen MiniLM semantic embeddings and three-dimensional frozen T5 candidate-label scores. MiniLM-KNN is therefore an implementation of the proposed framework, not merely an external baseline. ``Training-free across LLMs'' refers specifically to target-model adaptation: the initial T5-Small feature model \emph{was} fine-tuned, whereas adding a target LLM does not update either encoder or train a neural router.
+
+\section{Routing action space}
+The three actions follow the established Adaptive-RAG/IRCoT pipeline:
+\begin{description}[style=nextline,leftmargin=1.1em]
+  \item[\strategyA: No-RAG.] Send the question directly to the target LLM. Retrieval calls are zero.
+  \item[\strategyB: Single-step RAG.] Retrieve once from the HotpotQA index, place the returned evidence in the established prompt, and generate one final answer.
+  \item[\strategyC: Multi-step RAG.] Use the existing IRCoT graph, which alternates reasoning and retrieval so that intermediate reasoning can refine later queries \citep{trivedi2023ircot}. In the current implementation, BM25 depth is six, the global paragraph cap is 15, and at most ten reasoning/retrieval sentences are allowed.
+\end{description}
+HotpotQA is an appropriate controlled setting because its questions require multi-document evidence and include both bridge and comparison types \citep{yang2018hotpotqa}. The action definitions, prompts, retrieval backend, and answer evaluator are held fixed across routing methods; the router changes only which action is selected.
+
+\section{Two datasets with different roles}
+Figure~\ref{fig:data} visualizes the explicit set subtraction and the distinct roles of the resulting partitions. Mixing these pools would invalidate the evaluation.
+
+\begin{figure}[t]
+  \centering
+  \input{figures/dataset_partitioning_leakage}
+  \caption{Dataset partitioning and leakage prevention. The released records are FLAN-T5-XXL-specific A/B/C silver labels derived by the original Adaptive-RAG authors from that model's strategy correctness. We combined upstream silver train (254) and valid (261), then removed all 123 examples matching the frozen protocol by ID or normalized question text before creating our 313/79 classifier split. The separate frozen 50/25/150 questions were reserved for model-aware calibration, router selection, and held-out evaluation.}
+  \label{fig:data}
+\end{figure}
+
+\subsection{Verified FLAN-T5-XXL silver-label provenance}
+The source is the Adaptive-RAG authors' release archive \path{adaptive-rag/data.tar.gz}, SHA-256 \texttt{9c044a39...0902}. Our loader reads exactly \path{flan_t5_xxl/silver/train.json} and \path{flan_t5_xxl/silver/valid.json} under \path{classifier/data/musique_hotpot_wiki2_nq_tqa_sqd/}, then filters \texttt{dataset\_name=hotpotqa}. The directory identifies the supervising downstream model as \texttt{google/flan-t5-xxl}. We did not generate these labels, pool the separate FLAN-T5-XL/GPT label directories, or use Gemma 12B/31B outcomes. We also did not read the release's \texttt{binary} or \texttt{binary\_silver} files. This differs from the original T5-Large training script, which uses multi-dataset binary-plus-silver training data and model-specific classifiers.
+
+The upstream preprocessing retains every successful strategy in \texttt{total\_answer}, but writes one A/B/C target using the cheapest successful action. Its 515 HotpotQA records decompose as follows:
+\begin{center}
+\small
+\begin{tabular}{@{}lcr@{}}
+\toprule
+Successful strategies & Selected label & Count \\
+\midrule
+\strategyC{} only & \strategyC & 109 \\
+\strategyB{} only & \strategyB & 31 \\
+\strategyB{} and \strategyC & \strategyB & 206 \\
+\strategyA{} only & \strategyA & 17 \\
+\strategyA{} and \strategyC & \strategyA & 7 \\
+\strategyA{} and \strategyB & \strategyA & 4 \\
+\strategyA, \strategyB, and \strategyC & \strategyA & 141 \\
+\bottomrule
+\end{tabular}
+\end{center}
+Thus 358/515 examples have multiple successful strategies. These labels are neither gold QA answers nor model-independent intrinsic-complexity measurements: they summarize retrieval requirements observed for FLAN-T5-XXL and collapse a set of successes to one discrete cheapest-success label. They are also different from the continuous, target-model-specific F1 gains used by our KNN method.
+
+\subsection{Combination, exclusion, and repartitioning}
+The 515 records combine 254 HotpotQA examples from upstream silver train and 261 from upstream silver valid. We discarded the upstream boundary, excluded every exact-ID or normalized-text match to the frozen router protocol, and repartitioned the remainder:
+\begin{center}
+\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Original source & Eligible & Our T5 train & Our T5 validation \\
+\midrule
+Upstream silver train & 254 & 210 & 44 \\
+Upstream silver valid & 138 & 103 & 35 \\
+\midrule
+Total & 392 & 313 & 79 \\
+\bottomrule
+\end{tabular}
+\end{center}
+All 123 exclusions came from upstream silver valid. No duplicate ID or normalized question remained. A seeded, shuffled, label-stratified 80/20 split (scikit-learn \texttt{train\_test\_split}, seed 4,812,026) produced 313 training examples (105/144/64 for \strategyA/\strategyB/\strategyC) and 79 classifier-validation examples (27/36/16). These 79 examples are unrelated to the later 25-question router-Validation split.
+
+\subsection{Frozen target-LLM experiment}
+The formal \texttt{hotpotqa\_v1} manifest contains 225 mutually disjoint questions: 50 Calibration, 25 Validation, and 150 held-out Test. It was generated with seed 20,261,109, is disjoint from the earlier 500-question development set, and is shared across target LLMs. Inference-safe manifests contain question metadata but omit answers and gold contexts. Calibration outcomes construct KNN memory; Validation selects router hyperparameters; Test is used only once for held-out reporting. The complete evaluation manifests are opened after generation solely to score cached answers.
+
+\section{T5-Small preparation and diagnostics}
+We fine-tuned \texttt{google-t5/t5-small} \citep{raffel2020t5}, revision \texttt{df1b051c...4fe4}, as a text-to-text classifier. The encoder input is question text only; the decoder target is the complete token sequence \texttt{A}, \texttt{B}, or \texttt{C}, including EOS. Neither \texttt{total\_answer} nor a QA gold answer is a training target. Training used 313 examples, AdamW, learning rate $3\times10^{-4}$, batch size 8, maximum input length 384, eight epochs, and deterministic seed 4,812,026. There are 40 batches per epoch and therefore 320 optimizer updates. The run used CPU on an Apple M4 host; the measured training-loop duration was 48.076 seconds.
+
+After each epoch, the 79-example classifier-validation split was scored. The selection rule was highest accuracy, then macro-F1. Figure~\ref{fig:training} plots the saved log, not reconstructed or smoothed values. Epoch 8 was selected with accuracy 56.96\%, macro-F1 55.74\%, and per-class F1 of 50.00/60.98/56.25\% for \strategyA/\strategyB/\strategyC. The mean training loss fell from 1.6083 to 0.2017.
+
+\begin{figure}[t]
+  \centering
+  \input{figures/training_diagnostics}
+  \caption{Actual T5-Small training diagnostics from \texttt{training\_metrics.json}. Points are epoch summaries; the dashed line marks the selected epoch-8 checkpoint. Accuracy and macro-F1 use only the dedicated 79-example classifier-validation split.}
+  \label{fig:training}
+\end{figure}
+
+The selected checkpoint is stored under the ignored local cache as a 242 MB \texttt{model.safetensors} file. A tensor-level audit found that every one of the 131 tensors common to the base and saved serializations changed; 60,506,427 of 60,506,624 comparable elements differed. The same checkpoint is reused for Gemma 12B and Gemma 31B. It is a locally fine-tuned, HotpotQA-only T5-Small model, \emph{not} the original Adaptive-RAG T5-Large classifier.
+
+Once selected, T5-Small is frozen. No T5 parameter is updated during target-model calibration, hyperparameter selection, or Test evaluation.
+
+\section{Frozen question representations}
+\paragraph{Embedding space.}
+\embedcal{} uses the public \texttt{sentence-transformers/all-MiniLM-L6-v2} encoder to map question text to an L2-normalized vector $\mathbf z(q)\in\mathbb R^{384}$. The encoder is frozen; answers, retrieved passages, strategy labels, and outcome metrics are never embedded. Cosine distance is $1-\mathbf z(q)^\top\mathbf z(q_i)$. The resulting model-independent features can be reused across target LLMs, while the gain labels stored beside them remain model specific.
+
+\paragraph{Probability space.}
+For candidate label $s\in\{A,B,C\}$ with tokens $y_{s,1:T_s}$, the frozen T5 model computes a teacher-forced sequence score
+\begin{equation}
+  \ell_s(q)=\sum_{t=1}^{T_s}\log P_\theta\!\left(y_{s,t}\mid q,y_{s,<t}\right),
+  \qquad
+  p_s(q)=\frac{\exp \ell_s(q)}{\sum_{r\in\{A,B,C\}}\exp \ell_r(q)}.
+\end{equation}
+The feature is $\mathbf p(q)=[p_A(q),p_B(q),p_C(q)]\in\mathbb R^3$. The implementation scores distinct, equal-length candidate sequences and subtracts the row maximum before exponentiation for numerical stability. These are normalized candidate-label scores; the softmax normalization does \emph{not} establish statistical calibration. Repeated extraction on all 225 frozen questions was deterministic to machine precision. The T5 Direct baseline chooses $\arg\max_s p_s(q)$, whereas \probcal{} treats $\mathbf p(q)$ as a neighborhood geometry for gain regression. Thus T5 Direct versus T5-KNN isolates the effect of gain calibration, and MiniLM-KNN versus T5-KNN studies representation choice under the same calibration principle. Neither feature extractor nor direct routing sees an answer, retrieved passage, model response, F1 value, or oracle route.
+
+\section{Model-aware retrieval-gain calibration}
+The supervision sources must remain distinct. T5-Small was trained on discrete A/B/C labels derived from FLAN-T5-XXL's strategy-success sets. It is never fine-tuned on Gemma labels or gains. For target model $m$ and calibration question $q_i$, separately cached executions provide answer F1 values $F^{(m)}_{i,A}$, $F^{(m)}_{i,B}$, and $F^{(m)}_{i,C}$. The KNN targets are continuous observed gains relative to no retrieval:
+\begin{equation}
+  g^{(m)}_{i,A}=0,\qquad
+  g^{(m)}_{i,B}=F^{(m)}_{i,B}-F^{(m)}_{i,A},\qquad
+  g^{(m)}_{i,C}=F^{(m)}_{i,C}-F^{(m)}_{i,A}.
+\end{equation}
+Negative gains are retained. Let $\mathbf r(q)$ denote either $\mathbf z(q)$ or $\mathbf p(q)$. The model-specific memory is
+\begin{equation}
+\mathcal M_m=\{(q_i,\mathbf r(q_i),g^{(m)}_{i,B},g^{(m)}_{i,C})\}_{i=1}^{50}.
+\end{equation}
+It contains only Calibration questions. Frozen features can be shared, but gains cannot: $\mathcal M_{12\mathrm B}$ and $\mathcal M_{31\mathrm B}$ describe different response functions.
+
+Given an unseen $q$, the router finds the $K$ nearest frozen representations in $\mathcal M_m$. MiniLM uses cosine distance over normalized embeddings. The T5 implementation searches Euclidean, cosine, and Jensen--Shannon distances on the predefined Validation split. Uniform weights use $w_i=1/K$; inverse-distance weights use
+\begin{equation}
+  w_i=\frac{(d_i+\epsilon)^{-1}}{\sum_{j\in\mathcal N_K(q)}(d_j+\epsilon)^{-1}},\qquad \epsilon=10^{-6}.
+\end{equation}
+Exact-zero neighbors receive all weight, and equal-distance neighbors are ordered by frozen question ID. Expected gains are
+\begin{equation}
+  \widehat g^{(m)}_A(q)=0,\qquad
+  \widehat g^{(m)}_s(q)=\sum_{i\in\mathcal N_K(q)}w_i g^{(m)}_{i,s},\quad s\in\{B,C\},
+  \qquad
+  \widehat s(q)=\arg\max_{s\in\{A,B,C\}}\widehat g^{(m)}_s(q).
+\end{equation}
+Exact utility ties prefer the cheaper action, \strategyA$<$\strategyB$<$\strategyC. This is gain regression, not copying a neighbor's class and not retraining a classifier.
+
+\begin{figure}[t]
+  \centering
+  \input{figures/model_aware_architecture}
+  \caption{Proposed model-aware architecture. Released FLAN-T5-XXL strategy-success labels support a one-time T5-Small fine-tuning stage; the alternative MiniLM encoder is pretrained and frozen. Gold answers and target-model F1 enter only offline, after fixed-strategy answers have been generated, to construct separate 12B and 31B gain memories. Online routing uses question text, one frozen representation, the selected target-model memory, and the shared KNN gain-regression algorithm.}
+  \label{fig:architecture}
+\end{figure}
+
+Figure~\ref{fig:architecture} makes the cross-LLM claim precise. Either frozen question encoder is shared with one KNN implementation. Adapting between Gemma 12B and Gemma 31B substitutes a gain memory populated from the target model's calibration outcomes. It does not fine-tune T5 or MiniLM, mix source-model gains into a model-matched memory, or use held-out Test labels. Supplemental transfer diagnostics deliberately apply each source model's frozen memory and Validation-selected configuration to the other model without changing the algorithm.
+
+\section{Frozen selection and evaluation protocol}
+For each target LLM, the 50 Calibration questions alone form memory. On the 25 router-Validation questions, the predefined grid is $K\in\{1,3,5,10\}$, weighting in \{uniform, inverse distance\}, and distance in \{Euclidean, cosine, Jensen--Shannon\}. The primary selection criterion is realized Validation answer F1. Ties use lower observed Validation retrieval calls, then a fixed metric/weighting/$K$ order. Validation examples are not appended to memory in the primary experiment.
+
+Only after configuration freeze is each of the 150 Test questions routed exactly once. The decision is saved before its cached \strategyA/\strategyB/\strategyC outcome is joined for offline evaluation. Completed comparisons include Always-\strategyA/\strategyB/\strategyC, the T5 Direct Router, MiniLM embedding-space KNN, and T5 probability-space KNN. Metrics include answer F1 and exact match, action distribution, retrieval and LLM calls, tokens, recorded selected-strategy latency, regret relative to the per-question fixed-strategy oracle, and paired question-level bootstrap intervals. Cached strategy latency is reported separately from local router overhead.
+
+Gemma 12B and Gemma 31B use the same question IDs, action implementations, frozen feature files, and split roles, but their model-matched gain memories are constructed independently. Hyperparameters were selected only on the 25-question Router Validation split: 12B used MiniLM cosine $K=5$ uniform and T5 Euclidean $K=10$ uniform; 31B used MiniLM cosine $K=10$ uniform and T5 cosine $K=10$ inverse-distance.
+
+\section{Experimental results and quality--efficiency analysis}
+Table~\ref{tab:results} reports cached offline routing on the same 150 held-out Test questions. The fixed rows always execute one strategy; T5 Direct is the shared-classifier baseline; the two KNN rows are the implemented variants of our framework. Tokens and latency belong to the selected cached strategy execution. They exclude local router overhead and do not constitute live end-to-end deployment measurements.
+
+\begin{table}[H]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3.2pt}
+\begin{tabular}{@{}llrrrrrr@{}}
+\toprule
+LLM & Method & F1 & EM & Retrieval & LLM calls & Tokens & Latency (s)\\
+\midrule
+\multirow{6}{*}{12B}
+& Always A & 23.93 & 16.67 & 0.00 & 1.00 & 1,541.0 & 1.73\\
+& Always B & 32.81 & 24.67 & 1.00 & 1.00 & 3,143.8 & 1.88\\
+& Always C & 39.09 & 28.00 & 9.49 & 10.49 & 32,190.4 & 17.87\\
+& T5 Direct & 36.57 & 26.67 & 2.65 & 3.03 & 9,054.7 & 5.32\\
+& MiniLM-KNN (ours) & 35.45 & 25.33 & 6.67 & 7.44 & 22,710.3 & 12.60\\
+& T5-KNN (ours) & 38.77 & 27.33 & 8.48 & 9.42 & 28,871.9 & 16.18\\
+\midrule
+\multirow{6}{*}{31B}
+& Always A & 34.02 & 24.67 & 0.00 & 1.00 & 1,535.1 & 1.68\\
+& Always B & 33.53 & 24.67 & 1.00 & 1.00 & 3,148.9 & 1.99\\
+& Always C & 53.36 & 42.00 & 7.72 & 8.72 & 26,942.5 & 21.02\\
+& T5 Direct & 41.80 & 31.33 & 2.31 & 2.69 & 8,085.4 & 5.66\\
+& MiniLM-KNN (ours) & 53.93 & 42.67 & 7.26 & 8.24 & 25,418.0 & 20.09\\
+& T5-KNN (ours) & 52.06 & 40.67 & 5.45 & 6.45 & 19,460.7 & 15.87\\
+\bottomrule
+\end{tabular}
+\caption{Held-out answer quality (F1 and EM in percent) and cached selected-strategy resource means. Original Adaptive-RAG is omitted because its released full router has not been reproduced in this environment.}
+\label{tab:results}
+\end{table}
+
+The same frozen T5 features give identical Direct decisions for both target models: 25 A, 93 B, and 32 C. Their downstream F1 nevertheless differs by 5.23 points (36.57 versus 41.80), demonstrating that a shared decision can have model-dependent utility. T5-KNN improves over Direct by 2.21 F1 points on 12B and 10.26 points on 31B, but respectively uses 220.4\% and 136.4\% more retrieval calls, 218.9\% and 140.7\% more tokens, and 204.2\% and 180.4\% more cached latency. This is not unconditional dominance.
+
+Against Always C, 12B T5-KNN is 0.32 F1 points lower while using 10.6\% fewer retrieval calls, 10.3\% fewer tokens, and 9.4\% less cached latency. For 31B, T5-KNN is 1.30 points lower with 29.4\% fewer retrieval calls, 27.8\% fewer tokens, and 24.5\% less cached latency. The 31B MiniLM variant is 0.57 points higher than Always C while reducing retrieval, tokens, and cached latency by 6.0\%, 5.7\%, and 4.4\%, respectively. These are observed means, not causal or universal effects.
+
+\begin{figure}[H]
+  \centering
+  \input{figures/results_tradeoffs}
+  \caption{Observed quality--efficiency trade-offs. Higher F1 and lower cost are preferred. On these means, the latency Pareto sets are A/B/Direct/T5-KNN/C for 12B and A/Direct/T5-KNN/MiniLM-KNN for 31B; Pareto membership is descriptive and does not establish statistically significant superiority.}
+  \label{fig:tradeoffs}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \input{figures/router_selection}
+  \caption{Held-out strategy selections. Representation choice materially changes retrieval effort: 12B MiniLM-KNN selects A/B/C = 13/35/102 and T5-KNN 7/9/134; the corresponding 31B counts are 6/3/141 and 45/0/105. T5 Direct decisions remain 25/93/32 for both models.}
+  \label{fig:selection}
+\end{figure}
+
+\subsection{Model-matched and transferred calibration}
+The bidirectional transfer diagnostic freezes the source-selected configuration and source gain memory, then routes the target model's same 150 Test questions with unchanged frozen features. It does not retrain either encoder or use target Test outcomes before each decision.
+\begin{center}
+\scriptsize
+\begin{tabular}{@{}llrrrr@{}}
+\toprule
+Target & Feature space & \multicolumn{2}{c}{Matched memory} & \multicolumn{2}{c}{Transferred memory}\\
+\cmidrule(lr){3-4}\cmidrule(l){5-6}
+& & F1 & EM & F1 & EM\\
+\midrule
+12B & MiniLM embedding & 35.45 & 25.33 & 40.37 & 29.33\\
+12B & T5 score vector & 38.77 & 27.33 & 37.21 & 26.00\\
+31B & MiniLM embedding & 53.93 & 42.67 & 48.75 & 38.00\\
+31B & T5 score vector & 52.06 & 40.67 & 51.36 & 40.00\\
+\bottomrule
+\end{tabular}
+\end{center}
+For 31B, matching changes F1 by +5.17 points for MiniLM and +0.70 for T5 features. In the reverse direction, matching changes F1 by $-4.93$ points for MiniLM and +1.56 for T5: the transferred 31B MiniLM policy selects C for 141/150 questions and happens to exceed the Validation-selected 12B policy on this Test set. Transfer is therefore asymmetric and representation dependent; this post-hoc diagnostic does not justify retuning on Test.
+
+\subsection{Paired uncertainty}
+Saved question-level outputs were analyzed with a deterministic paired percentile bootstrap (2,000 resamples, seed 4,812,026); no model inference or Test-driven retuning was performed. For 12B, the F1 differences T5-KNN minus Direct, T5-KNN minus Always C, and MiniLM-KNN minus Always C have 95\% intervals of $[-4.02,8.14]$, $[-2.00,1.04]$, and $[-7.61,0.03]$ percentage points. For 31B, T5-KNN minus Direct is $+10.26$ points, CI $[5.12,15.97]$; MiniLM-KNN minus Direct is $+12.13$, CI $[5.80,18.39]$. Against Always C, the intervals are $[-6.33,3.96]$ for T5-KNN and $[-1.43,2.57]$ for MiniLM-KNN. The 31B MiniLM-minus-T5 difference is $+1.87$, CI $[-3.51,6.77]$. For matched minus transferred memory, the 31B intervals are $[2.23,8.55]$ for MiniLM and $[-4.67,6.29]$ for T5; the 12B intervals are $[-9.35,-0.73]$ and $[-3.73,6.74]$, respectively. Intervals crossing zero are not evidence of equivalence, and none of these Test comparisons selected hyperparameters.
+
+\subsection{Adaptation cost and break-even}
+Each new target-model memory requires 50 executions of each fixed strategy. From the actual Calibration records, this totals 642 LLM calls, 542 retrievals, 1.902 million tokens, and 1,122 seconds of summed recorded latency for 12B; the 31B totals are 535, 435, 1.575 million, and 1,192 seconds. Summed latency is an inference-time-equivalent quantity, not observed wall-clock runtime. The one-time 48.076-second T5 training run is shared and is not charged again per target; MiniLM requires no project-specific encoder training.
+
+\begin{center}
+\scriptsize
+\begin{tabular}{@{}llrr@{}}
+\toprule
+Target & Method & Token break-even vs. C & Latency break-even vs. C\\
+\midrule
+12B & MiniLM-KNN & 201 & 214\\
+12B & T5-KNN & 574 & 671\\
+31B & MiniLM-KNN & 1,034 & 1,280\\
+31B & T5-KNN & 211 & 232\\
+\bottomrule
+\end{tabular}
+\end{center}
+These ceilings solve $C_{\rm adapt}/(C_{\rm C}-C_{\rm router}-C_{\rm method})$ using actual calibration totals, cached Test means, and measured local routing overhead. No KNN variant has a finite break-even against T5 Direct because all are more expensive per online query; their gains over Direct are quality--additional-cost trade-offs. Token counts are not USD costs, and cached latency is not a live deployment benchmark. Detailed assumptions and A/B/C cost decomposition appear in \path{research/reports/ADAPTATION_COST_AND_TRANSFER_ANALYSIS.md}.
+
+\section{Leakage controls, limitations, and reproducibility}
+The main leakage boundary is temporal: an online decision must precede access to outcomes. Inference-safe manifests exclude answers and gold contexts. T5 consumes question text only. Calibration F1 enters only the target-specific memory, Validation F1 selects a configuration, and Test outcomes are joined only after routing. Test examples never become neighbors. Classifier training excludes all frozen 225 IDs and normalized texts, and its 79-example validation split is separate from router Validation.
+
+Several limitations remain. First, 50 calibration points sparsely cover either representation space; 25 Validation questions make hyperparameter rankings unstable. Second, the T5 silver labels reflect FLAN-T5-XXL-derived success and cheapest-success preprocessing, not Gemma utility, while pretrained MiniLM was not designed for retrieval-gain prediction. Third, candidate-normalized T5 sequence likelihoods need not be calibrated class probabilities. Fourth, offline lookup assumes that selecting a cached route reproduces live orchestration and does not measure end-to-end production latency. Fifth, building a new model memory requires A/B/C outcomes for each of 50 calibration questions: 150 question--strategy evaluations and potentially many more than 150 LLM calls. ``Training-free'' does not mean observation-free or cost-free. Sixth, the full released Original Adaptive-RAG router remains unreproduced here. Finally, bidirectional transfer and matched experiments on only two target models do not establish universal cross-LLM generality.
+
+Reproducibility is supported by immutable manifest hashes, the silver archive hash, fixed seeds, saved split IDs, a pinned T5 revision, an ignored but checksummed checkpoint, deterministic candidate scoring, explicit neighbor/tie rules, and machine-readable Validation/Test decisions. The report sources, figures, and build instructions are co-located with this document. No new LLM inference or model training is required to rebuild it.
+
+\section{Conclusion}
+\method{} separates reusable frozen question features from target-model-specific retrieval-gain estimation. Its two implementations---MiniLM embedding-space KNN and T5 probability-space KNN---share the same calibration principle but exhibit different routing and quality--efficiency behavior. On the two completed target models, gain calibration improves on T5 Direct to different degrees, while comparisons with Always C and between feature spaces remain trade-offs whose uncertainty must be reported. The results support continued study of representation choice and model-specific memory; they do not establish universal superiority, reproduce the original Adaptive-RAG router, or eliminate the offline cost of collecting calibration outcomes.
+
+\bibliographystyle{plainnat}
+\bibliography{references}
+
+\end{document}

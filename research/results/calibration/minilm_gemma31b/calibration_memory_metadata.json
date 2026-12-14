@@ -1,0 +1,86 @@
+{
+  "experiment": "phase2_minilm_embedding_space_retrieval_gain_calibration",
+  "generated_utc": "2026-11-18T06:40:05.778018+00:00",
+  "git_branch": "suzyhuang",
+  "git_commit": "71fa19bcc2afa48b477f8e5eb9944482d9429041",
+  "python": "3.12.13",
+  "packages": {
+    "torch": "2.15.0",
+    "transformers": "4.57.6",
+    "sentence-transformers": "5.1.2",
+    "huggingface-hub": "0.36.2",
+    "numpy": "2.5.4",
+    "scikit-learn": "1.7.2",
+    "scipy": "1.18.1"
+  },
+  "encoder": {
+    "encoder_model_id": "sentence-transformers/all-MiniLM-L6-v2",
+    "encoder_revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+    "embedding_dimensions": 384,
+    "normalization": "L2",
+    "input": "question_text_only",
+    "device": "cpu",
+    "split_counts": {
+      "calibration": 50,
+      "validation": 25,
+      "test": 150
+    },
+    "encoding_audit": {
+      "encode_seconds": {
+        "calibration": 0.16969062527641654,
+        "validation": 0.029305208008736372,
+        "test": 0.13376637501642108
+      },
+      "repeat_max_abs_diff": {
+        "calibration": 0.0,
+        "validation": 0.0,
+        "test": 0.0
+      },
+      "source": "reused frozen question-only embeddings",
+      "source_sha256": {
+        "calibration": "131cb4d875612923df704b9c854ebaf1642c880bf40a93d14eb6b433aeb37f2c",
+        "validation": "c9e6c5125737c89b4050d54402a649df4d1a1944ca28f9bf47e3eb1de6a371b4",
+        "test": "887c9a00796e0a0c00737271547c0187b4c490f8aa81882a3f6264a39f0eee58"
+      }
+    }
+  },
+  "target_model_alias": "gemma",
+  "target_model_id": "google/gemma-4-31B-it-qat-w4a16-ct",
+  "calibration_records": 50,
+  "f1_evaluator": "canonical validated E1 HotpotQA answer F1/EM artifacts",
+  "distance": "cosine",
+  "source_sha256": {
+    "ab_results": "e93623c40767fd693f843953fe6d1860bfb52e4b4bc9baaab0affff79719899b",
+    "c_results": "557bc3e0d5886de093eeda61376dbad98f1f5e6f9519ae1ff0b3293b5433533a",
+    "paired_abc": "90cc44d5ba2302fd0e0e51e78c77aca4ca84abfeff08aa0c061a863f78052449",
+    "split_metadata": "725ff6f37647cb511897395ce9420f2738bb872201109e165f5065a6a38ee6f6",
+    "inference_calibration": "0917e208cdaea7a429e3f922a12557c93982ccf1b1a1ab83f89df3ae67e9f585",
+    "inference_validation": "bcffb56de3a6b15eb0b138c0c007ce320334b0c1749c634e293058f1e8f5bbe1",
+    "inference_test": "39383a6c70643e2465a65eea19e96714c0695f5a0fe9e7d18e7a1262ddc12c1f"
+  },
+  "source_sha256_after": {
+    "ab_results": "e93623c40767fd693f843953fe6d1860bfb52e4b4bc9baaab0affff79719899b",
+    "c_results": "557bc3e0d5886de093eeda61376dbad98f1f5e6f9519ae1ff0b3293b5433533a",
+    "paired_abc": "90cc44d5ba2302fd0e0e51e78c77aca4ca84abfeff08aa0c061a863f78052449",
+    "split_metadata": "725ff6f37647cb511897395ce9420f2738bb872201109e165f5065a6a38ee6f6",
+    "inference_calibration": "0917e208cdaea7a429e3f922a12557c93982ccf1b1a1ab83f89df3ae67e9f585",
+    "inference_validation": "bcffb56de3a6b15eb0b138c0c007ce320334b0c1749c634e293058f1e8f5bbe1",
+    "inference_test": "39383a6c70643e2465a65eea19e96714c0695f5a0fe9e7d18e7a1262ddc12c1f"
+  },
+  "split_manifest_sha256": {
+    "calibration": "0917e208cdaea7a429e3f922a12557c93982ccf1b1a1ab83f89df3ae67e9f585",
+    "validation": "bcffb56de3a6b15eb0b138c0c007ce320334b0c1749c634e293058f1e8f5bbe1",
+    "test": "39383a6c70643e2465a65eea19e96714c0695f5a0fe9e7d18e7a1262ddc12c1f"
+  },
+  "leakage_boundary": "question-only embeddings; predict before outcome lookup",
+  "private_answer_record_sha256": {
+    "ab_results": "7279f72b8e1c58481eb3f228dbf1c7aeba1eafe26bd8b8e328a91095d638d0c6",
+    "c_results": "712e7ff478f6f38538b33f4f6518bf0bb9bc77ff12c164dd97bdcfaf341e7243",
+    "paired_abc": "90cc44d5ba2302fd0e0e51e78c77aca4ca84abfeff08aa0c061a863f78052449",
+    "split_metadata": "725ff6f37647cb511897395ce9420f2738bb872201109e165f5065a6a38ee6f6",
+    "inference_calibration": "0917e208cdaea7a429e3f922a12557c93982ccf1b1a1ab83f89df3ae67e9f585",
+    "inference_validation": "bcffb56de3a6b15eb0b138c0c007ce320334b0c1749c634e293058f1e8f5bbe1",
+    "inference_test": "39383a6c70643e2465a65eea19e96714c0695f5a0fe9e7d18e7a1262ddc12c1f"
+  },
+  "answer_text_redacted_for_public_copy": true
+}

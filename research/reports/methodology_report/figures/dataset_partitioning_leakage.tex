@@ -1,0 +1,52 @@
+\begin{tikzpicture}[
+  x=1cm,y=1cm,
+  box/.style={draw,rounded corners=2pt,align=center,minimum height=0.88cm,text width=2.55cm,font=\scriptsize,fill=blue!7},
+  frozen/.style={box,fill=green!9},
+  excluded/.style={box,fill=red!10,draw=red!65!black,text width=2.75cm},
+  role/.style={box,fill=green!9,text width=2.8cm},
+  process/.style={box,fill=cyan!8},
+  arr/.style={-{Latex[length=1.8mm]},semithick},
+  redarr/.style={arr,draw=red!70!black},
+  panel/.style={font=\bfseries\small,anchor=west},
+  separator/.style={densely dashed,gray!70}
+]
+% Panel A: two source sets, their excluded intersection, and the clean split.
+\node[panel] at (-0.1,0.90) {(a) Set relationship and exclusion before classifier preparation};
+\node[box,text width=3.05cm,minimum height=1.12cm] (silver) at (1.55,-0.30) {Adaptive-RAG release\\\textbf{FLAN-T5-XXL silver labels}\\train 254 + valid 261 = \textbf{515}\\\tiny A/B/C from strategy correctness};
+\node[frozen,text width=3.05cm] (frozen225) at (1.55,-1.65) {Separate frozen router protocol\\50 + 25 + 150 = \textbf{225}};
+\node[excluded] (overlap) at (5.15,-0.98) {Intersection by ID or text\\\textbf{123 excluded}\\all from upstream valid\\\textit{leakage prevention}};
+\node[box,fill=purple!7] (eligible392) at (8.60,-0.98) {Non-overlapping silver\\\textbf{392 eligible}\\A/B/C: 132/180/80};
+\node[box,fill=blue!10] (train313) at (12.15,-0.30) {\textbf{313 classifier training}\\new stratified split\\A/B/C: 105/144/64};
+\node[box,fill=cyan!9] (valid79) at (12.15,-1.65) {\textbf{79 classifier validation}\\new stratified split\\A/B/C: 27/36/16};
+\draw[redarr] (silver.east) -- (overlap.north west);
+\draw[redarr] (frozen225.east) -- (overlap.south west);
+\draw[arr] (overlap) -- (eligible392);
+\draw[arr] (eligible392.east) -- (train313.west);
+\draw[arr] (eligible392.east) -- (valid79.west);
+
+\draw[separator] (-0.1,-2.30) -- (13.65,-2.30);
+
+% Panel B: classifier lane, explicit leakage boundary, and frozen protocol lane.
+\node[panel] at (-0.1,-2.72) {(b) Disjoint data usage};
+\node[box,fill=blue!10] (trainuse) at (1.35,-3.60) {313 training examples};
+\node[process] (finetune) at (4.25,-3.60) {Fine-tune T5-Small\\8 epochs};
+\node[box,fill=cyan!9] (validuse) at (1.35,-4.72) {79 validation examples};
+\node[process] (selectckpt) at (4.25,-4.72) {Select checkpoint\\accuracy, then macro-F1};
+\node[box,fill=yellow!10] (frozent5) at (7.35,-4.16) {Selected epoch 8\\\textbf{freeze T5-Small}};
+\draw[arr] (trainuse) -- (finetune);
+\draw[arr] (validuse) -- (selectckpt);
+\draw[arr] (finetune) -- (frozent5);
+\draw[arr] (selectckpt) -- (frozent5);
+\node[font=\scriptsize,align=left,text width=4.2cm,fill=blue!3,draw=blue!35,rounded corners=2pt] at (10.8,-4.16) {\textbf{Classifier lane:} FLAN-T5-XXL silver labels only; no binary labels, Gemma outcomes, or frozen router questions.};
+
+\draw[red!70!black,very thick,densely dashed] (-0.1,-5.40) -- (13.65,-5.40);
+\node[font=\scriptsize,text=red!65!black,fill=white,inner sep=2pt] at (6.78,-5.40) {Leakage boundary: no frozen question enters T5 fine-tuning or checkpoint selection};
+
+\node[frozen] (router225) at (1.55,-6.40) {Frozen protocol\\\textbf{225 questions}};
+\node[role] (cal50) at (5.05,-6.40) {\textbf{50 Calibration}\\build target-model gain memory};
+\node[role] (rvalid25) at (8.70,-6.40) {\textbf{25 Router Validation}\\choose KNN hyperparameters};
+\node[role] (test150) at (12.25,-6.40) {\textbf{150 held-out Test}\\final evaluation only};
+\draw[arr] (router225) -- (cal50);
+\draw[arr] (cal50) -- (rvalid25);
+\draw[arr] (rvalid25) -- (test150);
+\end{tikzpicture}

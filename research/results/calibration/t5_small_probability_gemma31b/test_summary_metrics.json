@@ -1,0 +1,373 @@
+{
+  "status": "COMPLETE",
+  "probability_scoring": {
+    "calibration": {
+      "questions": 50,
+      "source": "reused frozen question-only probability features",
+      "source_path": "research/results/calibration/t5_small_probability_gemma12b/calibration_probabilities.npy",
+      "source_sha256": "39578aeea7aef5f218392ee02c097934ece848dae21cbeb29f8af10bcb147183",
+      "seconds_per_question": null,
+      "repeat_max_abs_probability_difference": 0.0
+    },
+    "validation": {
+      "questions": 25,
+      "source": "reused frozen question-only probability features",
+      "source_path": "research/results/calibration/t5_small_probability_gemma12b/validation_probabilities.npy",
+      "source_sha256": "b55420e9ddf7d6ea6e9d9ed236491971addc25fc501e795d71b1aabec93a26b4",
+      "seconds_per_question": null,
+      "repeat_max_abs_probability_difference": 0.0
+    },
+    "test": {
+      "questions": 150,
+      "source": "reused frozen question-only probability features",
+      "source_path": "research/results/calibration/t5_small_probability_gemma12b/test_probabilities.npy",
+      "source_sha256": "5beba477c55bf9c4cc1bb1e9e7bb5da1ddd06b871b92d9e67f33e61edeadea16",
+      "seconds_per_question": null,
+      "repeat_max_abs_probability_difference": 0.0
+    }
+  },
+  "router_overhead": {
+    "device": "cpu",
+    "t5_probability_seconds_per_test_question": null,
+    "probability_knn_total_seconds_for_150": 0.010283083654940128,
+    "probability_knn_seconds_per_question": 6.855389103293418e-05,
+    "note": "Router-only local timing; cached selected-strategy execution latency is reported separately."
+  },
+  "direct_router": {
+    "questions": 150,
+    "mean_f1": 0.41800000000000004,
+    "mean_em": 0.31333333333333335,
+    "selection_counts": {
+      "A": 25,
+      "B": 93,
+      "C": 32
+    },
+    "selection_percent": {
+      "A": 16.666666666666668,
+      "B": 62.0,
+      "C": 21.333333333333332
+    },
+    "oracle_agreement": 0.7333333333333333,
+    "mean_routing_regret": 0.2096666666666667,
+    "mean_retrieval_calls": 2.3066666666666666,
+    "mean_llm_calls": 2.6866666666666665,
+    "mean_input_tokens": 7953.433333333333,
+    "mean_output_tokens": 131.99333333333334,
+    "mean_total_tokens": 8085.426666666666,
+    "mean_recorded_strategy_latency_seconds": 5.658911961473145
+  },
+  "selected_probability_knn": {
+    "config": {
+      "k": 10,
+      "weighting": "inverse_distance",
+      "metric": "cosine",
+      "epsilon": 1e-06,
+      "zero_tolerance": 1e-10,
+      "config_id": "cosine_k10_inverse_distance"
+    },
+    "validation": {
+      "questions": 25,
+      "mean_f1": 0.8056,
+      "mean_em": 0.68,
+      "selection_counts": {
+        "A": 6,
+        "B": 0,
+        "C": 19
+      },
+      "selection_percent": {
+        "A": 24.0,
+        "B": 0.0,
+        "C": 76.0
+      },
+      "oracle_agreement": 0.88,
+      "mean_routing_regret": 0.053200000000000004,
+      "mean_retrieval_calls": 6.52,
+      "mean_llm_calls": 7.52,
+      "mean_input_tokens": 22400.32,
+      "mean_output_tokens": 313.84,
+      "mean_total_tokens": 22714.16,
+      "mean_recorded_strategy_latency_seconds": 16.22403942211951
+    },
+    "test": {
+      "questions": 150,
+      "mean_f1": 0.5206000000000001,
+      "mean_em": 0.4066666666666667,
+      "selection_counts": {
+        "A": 45,
+        "B": 0,
+        "C": 105
+      },
+      "selection_percent": {
+        "A": 30.0,
+        "B": 0.0,
+        "C": 70.0
+      },
+      "oracle_agreement": 0.8333333333333334,
+      "mean_routing_regret": 0.10706666666666668,
+      "mean_retrieval_calls": 5.453333333333333,
+      "mean_llm_calls": 6.453333333333333,
+      "mean_input_tokens": 19165.866666666665,
+      "mean_output_tokens": 294.8066666666667,
+      "mean_total_tokens": 19460.673333333332,
+      "mean_recorded_strategy_latency_seconds": 15.866835745146467
+    }
+  },
+  "comparison": [
+    {
+      "method": "Always A",
+      "questions": 150,
+      "mean_f1": 0.3402,
+      "mean_em": 0.24666666666666667,
+      "selection_counts": {
+        "A": 150,
+        "B": 0,
+        "C": 0
+      },
+      "selection_percent": {
+        "A": 100.0,
+        "B": 0.0,
+        "C": 0.0
+      },
+      "oracle_agreement": 0.5933333333333334,
+      "mean_routing_regret": 0.2874666666666667,
+      "mean_retrieval_calls": 0.0,
+      "mean_llm_calls": 1.0,
+      "mean_input_tokens": 1486.7133333333334,
+      "mean_output_tokens": 48.38666666666666,
+      "mean_total_tokens": 1535.1,
+      "mean_recorded_strategy_latency_seconds": 1.6809114155399998
+    },
+    {
+      "method": "Always B",
+      "questions": 150,
+      "mean_f1": 0.3352666666666666,
+      "mean_em": 0.24666666666666667,
+      "selection_counts": {
+        "A": 0,
+        "B": 150,
+        "C": 0
+      },
+      "selection_percent": {
+        "A": 0.0,
+        "B": 100.0,
+        "C": 0.0
+      },
+      "oracle_agreement": 0.6266666666666667,
+      "mean_routing_regret": 0.2924,
+      "mean_retrieval_calls": 1.0,
+      "mean_llm_calls": 1.0,
+      "mean_input_tokens": 3089.18,
+      "mean_output_tokens": 59.72,
+      "mean_total_tokens": 3148.9,
+      "mean_recorded_strategy_latency_seconds": 1.9873861005800033
+    },
+    {
+      "method": "Always C",
+      "questions": 150,
+      "mean_f1": 0.5336000000000001,
+      "mean_em": 0.42,
+      "selection_counts": {
+        "A": 0,
+        "B": 0,
+        "C": 150
+      },
+      "selection_percent": {
+        "A": 0.0,
+        "B": 0.0,
+        "C": 100.0
+      },
+      "oracle_agreement": 0.8533333333333334,
+      "mean_routing_regret": 0.09406666666666667,
+      "mean_retrieval_calls": 7.72,
+      "mean_llm_calls": 8.72,
+      "mean_input_tokens": 26542.646666666667,
+      "mean_output_tokens": 399.86,
+      "mean_total_tokens": 26942.506666666668,
+      "mean_recorded_strategy_latency_seconds": 21.018629693479742
+    },
+    {
+      "method": "MiniLM-KNN",
+      "questions": 150,
+      "mean_f1": 0.5392666666666667,
+      "mean_em": 0.4266666666666667,
+      "selection_counts": {
+        "A": 6,
+        "B": 3,
+        "C": 141
+      },
+      "selection_percent": {
+        "A": 4.0,
+        "B": 2.0,
+        "C": 94.0
+      },
+      "oracle_agreement": 0.86,
+      "mean_routing_regret": 0.08839999999999999,
+      "mean_retrieval_calls": 7.26,
+      "mean_llm_calls": 8.24,
+      "mean_input_tokens": 25034.906666666666,
+      "mean_output_tokens": 383.06666666666666,
+      "mean_total_tokens": 25417.97333333333,
+      "mean_recorded_strategy_latency_seconds": 20.08602034699975
+    },
+    {
+      "method": "T5-Small Direct Router",
+      "questions": 150,
+      "mean_f1": 0.41800000000000004,
+      "mean_em": 0.31333333333333335,
+      "selection_counts": {
+        "A": 25,
+        "B": 93,
+        "C": 32
+      },
+      "selection_percent": {
+        "A": 16.666666666666668,
+        "B": 62.0,
+        "C": 21.333333333333332
+      },
+      "oracle_agreement": 0.7333333333333333,
+      "mean_routing_regret": 0.2096666666666667,
+      "mean_retrieval_calls": 2.3066666666666666,
+      "mean_llm_calls": 2.6866666666666665,
+      "mean_input_tokens": 7953.433333333333,
+      "mean_output_tokens": 131.99333333333334,
+      "mean_total_tokens": 8085.426666666666,
+      "mean_recorded_strategy_latency_seconds": 5.658911961473145
+    },
+    {
+      "method": "T5-Small Probability-KNN",
+      "questions": 150,
+      "mean_f1": 0.5206000000000001,
+      "mean_em": 0.4066666666666667,
+      "selection_counts": {
+        "A": 45,
+        "B": 0,
+        "C": 105
+      },
+      "selection_percent": {
+        "A": 30.0,
+        "B": 0.0,
+        "C": 70.0
+      },
+      "oracle_agreement": 0.8333333333333334,
+      "mean_routing_regret": 0.10706666666666668,
+      "mean_retrieval_calls": 5.453333333333333,
+      "mean_llm_calls": 6.453333333333333,
+      "mean_input_tokens": 19165.866666666665,
+      "mean_output_tokens": 294.8066666666667,
+      "mean_total_tokens": 19460.673333333332,
+      "mean_recorded_strategy_latency_seconds": 15.866835745146467
+    }
+  ],
+  "bootstrap": {
+    "seed": 4812026,
+    "resamples": 2000,
+    "method": "paired question-level percentile bootstrap",
+    "comparisons": {
+      "T5-Small Direct Router minus Always A": {
+        "mean_difference": 0.0778,
+        "ci95_percentile": [
+          0.005198333333333341,
+          0.14880166666666667
+        ]
+      },
+      "T5-Small Direct Router minus Always B": {
+        "mean_difference": 0.08273333333333334,
+        "ci95_percentile": [
+          0.034795000000000006,
+          0.1335333333333333
+        ]
+      },
+      "T5-Small Direct Router minus Always C": {
+        "mean_difference": -0.1156,
+        "ci95_percentile": [
+          -0.18180166666666667,
+          -0.05059333333333337
+        ]
+      },
+      "T5-Small Direct Router minus MiniLM-KNN": {
+        "mean_difference": -0.12126666666666665,
+        "ci95_percentile": [
+          -0.18387,
+          -0.05799666666666668
+        ]
+      },
+      "T5-Small Direct Router minus T5-Small Probability-KNN": {
+        "mean_difference": -0.1026,
+        "ci95_percentile": [
+          -0.15967,
+          -0.051186666666666734
+        ]
+      },
+      "T5-Small Probability-KNN minus Always A": {
+        "mean_difference": 0.1804,
+        "ci95_percentile": [
+          0.11039666666666668,
+          0.2506683333333333
+        ]
+      },
+      "T5-Small Probability-KNN minus Always B": {
+        "mean_difference": 0.18533333333333335,
+        "ci95_percentile": [
+          0.116665,
+          0.26187
+        ]
+      },
+      "T5-Small Probability-KNN minus Always C": {
+        "mean_difference": -0.012999999999999998,
+        "ci95_percentile": [
+          -0.06333333333333334,
+          0.039599999999999996
+        ]
+      },
+      "T5-Small Probability-KNN minus MiniLM-KNN": {
+        "mean_difference": -0.018666666666666665,
+        "ci95_percentile": [
+          -0.06766666666666665,
+          0.03506833333333332
+        ]
+      },
+      "T5-Small Probability-KNN minus T5-Small Direct Router": {
+        "mean_difference": 0.1026,
+        "ci95_percentile": [
+          0.051186666666666665,
+          0.15967
+        ]
+      },
+      "MiniLM-KNN minus Always A": {
+        "mean_difference": 0.19906666666666667,
+        "ci95_percentile": [
+          0.11393333333333333,
+          0.2801449999999999
+        ]
+      },
+      "MiniLM-KNN minus Always B": {
+        "mean_difference": 0.20400000000000001,
+        "ci95_percentile": [
+          0.13938666666666666,
+          0.2666816666666666
+        ]
+      },
+      "MiniLM-KNN minus Always C": {
+        "mean_difference": 0.005666666666666667,
+        "ci95_percentile": [
+          -0.014333333333333333,
+          0.025666666666666667
+        ]
+      },
+      "MiniLM-KNN minus T5-Small Direct Router": {
+        "mean_difference": 0.12126666666666665,
+        "ci95_percentile": [
+          0.05799666666666666,
+          0.18387
+        ]
+      },
+      "MiniLM-KNN minus T5-Small Probability-KNN": {
+        "mean_difference": 0.018666666666666665,
+        "ci95_percentile": [
+          -0.035068333333333326,
+          0.06766666666666665
+        ]
+      }
+    }
+  }
+}

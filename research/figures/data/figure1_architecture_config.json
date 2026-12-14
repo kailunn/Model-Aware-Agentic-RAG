@@ -1,0 +1,23 @@
+{
+  "shared_representations": [
+    "sentence-transformers/all-MiniLM-L6-v2",
+    "fine-tuned then frozen google-t5/t5-small"
+  ],
+  "calibration_questions_per_model": 50,
+  "gain_definitions": {
+    "A": "0",
+    "B": "F1_B - F1_A",
+    "C": "F1_C - F1_A"
+  },
+  "tie_order": [
+    "A",
+    "B",
+    "C"
+  ],
+  "implementation_sources": [
+    "research/experiments/calibration/minilm_knn.py",
+    "research/experiments/calibration/probability_knn.py",
+    "research/experiments/calibration/run_minilm_calibration.py",
+    "research/experiments/calibration/run_t5_probability_calibration.py"
+  ]
+}

@@ -1,0 +1,45 @@
+\begin{tikzpicture}
+\begin{axis}[
+  name=lossplot,
+  width=0.46\textwidth,height=5.0cm,
+  xlabel={Epoch},ylabel={Mean training loss},
+  xmin=0.7,xmax=8.3,ymin=0,ymax=1.75,
+  xtick={1,2,3,4,5,6,7,8},
+  grid=major,grid style={gray!18},
+  line width=0.9pt,mark size=2pt,
+  legend style={font=\scriptsize,draw=none,at={(0.98,0.98)},anchor=north east}
+]
+\addplot[blue!75!black,mark=*] coordinates {
+  (1,1.6082661) (2,0.5157734) (3,0.4662923) (4,0.4296348)
+  (5,0.3664584) (6,0.3078525) (7,0.2603938) (8,0.2017280)
+};
+\addlegendentry{Train loss}
+\draw[densely dashed,red!75!black] (axis cs:8,0) -- (axis cs:8,1.75);
+\node[font=\scriptsize,anchor=north east,fill=white,inner sep=1pt] at (axis cs:7.88,1.70) {selected};
+\end{axis}
+
+\begin{axis}[
+  at={(lossplot.east)},anchor=west,xshift=0.055\textwidth,
+  width=0.46\textwidth,height=5.0cm,
+  xlabel={Epoch},ylabel={Validation score},
+  xmin=0.7,xmax=8.3,ymin=0.34,ymax=0.61,
+  xtick={1,2,3,4,5,6,7,8},
+  ytick={0.35,0.40,0.45,0.50,0.55,0.60},
+  yticklabel style={/pgf/number format/fixed,/pgf/number format/precision=2},
+  grid=major,grid style={gray!18},
+  line width=0.9pt,mark size=2pt,
+  legend style={font=\scriptsize,draw=none,at={(0.03,0.97)},anchor=north west}
+]
+\addplot[green!55!black,mark=square*] coordinates {
+  (1,0.4430380) (2,0.4430380) (3,0.5443038) (4,0.5189873)
+  (5,0.5443038) (6,0.5443038) (7,0.5189873) (8,0.5696203)
+};
+\addlegendentry{Accuracy}
+\addplot[orange!90!black,mark=triangle*] coordinates {
+  (1,0.3845503) (2,0.3792551) (3,0.4921023) (4,0.5014161)
+  (5,0.5340441) (6,0.5537538) (7,0.5091841) (8,0.5574187)
+};
+\addlegendentry{Macro-F1}
+\draw[densely dashed,red!75!black] (axis cs:8,0.34) -- (axis cs:8,0.61);
+\end{axis}
+\end{tikzpicture}

@@ -1,0 +1,31 @@
+{
+  "encoder_model_id": "sentence-transformers/all-MiniLM-L6-v2",
+  "encoder_revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+  "embedding_dimensions": 384,
+  "normalization": "L2",
+  "input": "question_text_only",
+  "device": "cpu",
+  "split_counts": {
+    "calibration": 50,
+    "validation": 25,
+    "test": 150
+  },
+  "encoding_audit": {
+    "encode_seconds": {
+      "calibration": 0.16969062527641654,
+      "validation": 0.029305208008736372,
+      "test": 0.13376637501642108
+    },
+    "repeat_max_abs_diff": {
+      "calibration": 0.0,
+      "validation": 0.0,
+      "test": 0.0
+    },
+    "source": "reused frozen question-only embeddings",
+    "source_sha256": {
+      "calibration": "131cb4d875612923df704b9c854ebaf1642c880bf40a93d14eb6b433aeb37f2c",
+      "validation": "c9e6c5125737c89b4050d54402a649df4d1a1944ca28f9bf47e3eb1de6a371b4",
+      "test": "887c9a00796e0a0c00737271547c0187b4c490f8aa81882a3f6264a39f0eee58"
+    }
+  }
+}

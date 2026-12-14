@@ -1,0 +1,22 @@
+\begin{tikzpicture}
+\pgfplotsset{selectaxis/.style={
+  width=0.48\linewidth,height=4.2cm,
+  ybar stacked,bar width=16pt,ymin=0,ymax=150,
+  symbolic x coords={Direct,MiniLM,T5-KNN},xtick=data,
+  tick label style={font=\scriptsize},label style={font=\scriptsize},
+  title style={font=\small\bfseries},ylabel={Test questions},
+  legend style={font=\scriptsize,legend columns=3,at={(1.05,1.24)},anchor=south,draw=none},
+  nodes near coords,nodes near coords style={font=\tiny},
+}}
+\begin{axis}[selectaxis,name=s12,title={Gemma 12B}]
+  \addplot[fill=gray!45] coordinates {(Direct,25) (MiniLM,13) (T5-KNN,7)};
+  \addplot[fill=blue!45] coordinates {(Direct,93) (MiniLM,35) (T5-KNN,9)};
+  \addplot[fill=orange!60] coordinates {(Direct,32) (MiniLM,102) (T5-KNN,134)};
+  \legend{A: no retrieval,B: single-step,C: multi-step}
+\end{axis}
+\begin{axis}[selectaxis,at={(s12.east)},anchor=west,xshift=0.045\linewidth,title={Gemma 31B},ylabel={}]
+  \addplot[fill=gray!45] coordinates {(Direct,25) (MiniLM,6) (T5-KNN,45)};
+  \addplot[fill=blue!45] coordinates {(Direct,93) (MiniLM,3) (T5-KNN,0)};
+  \addplot[fill=orange!60] coordinates {(Direct,32) (MiniLM,141) (T5-KNN,105)};
+\end{axis}
+\end{tikzpicture}

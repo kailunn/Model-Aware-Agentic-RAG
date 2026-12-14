@@ -1,0 +1,23 @@
+{
+  "research/data/splits/hotpotqa_v1/inference/calibration.jsonl": "0917e208cdaea7a429e3f922a12557c93982ccf1b1a1ab83f89df3ae67e9f585",
+  "research/data/splits/hotpotqa_v1/inference/test.jsonl": "39383a6c70643e2465a65eea19e96714c0695f5a0fe9e7d18e7a1262ddc12c1f",
+  "research/data/splits/hotpotqa_v1/inference/validation.jsonl": "bcffb56de3a6b15eb0b138c0c007ce320334b0c1749c634e293058f1e8f5bbe1",
+  "research/results/analysis/adaptation_cost_and_transfer/online_method_costs.csv": "67b0d131e9b85fec0f32e9dc9decd6090e3f6dd07fc9653c2717be29bca48300",
+  "research/results/calibration/minilm_gemma12b/test_predictions.jsonl": "64be49953be6672768e308258ff7f9bb48eab9461c99c5aa8476a83c79e3acda",
+  "research/results/calibration/minilm_gemma12b/test_summary_metrics.json": "47cdc0a627dd33d0d04256099d6937dbf31918a726897709fbeaf0aea66914e4",
+  "research/results/calibration/minilm_gemma31b/test_predictions.jsonl": "dbfb476cad217c133e9191d60e890a68c2084a0ce21ca40ce77ac5edaeffe6b8",
+  "research/results/calibration/minilm_gemma31b/test_summary_metrics.json": "62d6102c5b24e905ea58cd80a4a180b70a4ef59aac55d42f9f7cd3e97872a4b8",
+  "research/results/calibration/t5_small_probability_gemma12b/classifier_split_ids.json": "2b3be2e7a7ac1f9a34c6082f630e43df4f3b7ba01027b9d6daddf76fa0fb740a",
+  "research/results/calibration/t5_small_probability_gemma12b/direct_test_predictions.jsonl": "c09529b10241186cea8255312ed910031f90e7ff47ca31585e36bfa6fb20945b",
+  "research/results/calibration/t5_small_probability_gemma12b/silver_data_audit.json": "bb5552f27df0f77cd1295530ad1afa2d22fc6f57233d9586dbaa5923d67cd84b",
+  "research/results/calibration/t5_small_probability_gemma12b/test_predictions.jsonl": "ab8a1007ea6e90a70f23b9e593e10c7cd012ebe8a21f1b098974a99bdd421351",
+  "research/results/calibration/t5_small_probability_gemma12b/test_summary_metrics.json": "dd9b532efaecb6438c6c03f297fd03f39a90138b38845aff3736a6f712856063",
+  "research/results/calibration/t5_small_probability_gemma12b/training_metrics.json": "8f933cb3163e9195b5ffb1780010acf8e822bdf4a84af76444de6f479591e104",
+  "research/results/calibration/t5_small_probability_gemma31b/direct_test_predictions.jsonl": "548be89a6d9a942f669a9e3dc0a6cbdebe81fcd19164861e15552b3eae20303e",
+  "research/results/calibration/t5_small_probability_gemma31b/test_predictions.jsonl": "a7756f5361185ab37a234b1334a0a39d173c5bf1b6f4056d088ab02a43349195",
+  "research/results/calibration/t5_small_probability_gemma31b/test_summary_metrics.json": "983e97cd1d3d60221bfdd0df77afc03f5c615d5de1d92699c9aa7afdc9eef377",
+  "research/results/hotpotqa_v1/gemma12b/outcome_metrics.jsonl": "a85fd6875761c2db02276e9214e94026aeb4886ddf45a82d7cd311e8c54a03a1",
+  "research/results/hotpotqa_v1/gemma12b/strategy_c/outcome_metrics.jsonl": "c7104a61d23ada535605527ae120a0a85ee5dcf62d21dff8cc2b1070719ac193",
+  "research/results/hotpotqa_v1/gemma31b/outcome_metrics.jsonl": "e93623c40767fd693f843953fe6d1860bfb52e4b4bc9baaab0affff79719899b",
+  "research/results/hotpotqa_v1/gemma31b/strategy_c/outcome_metrics.jsonl": "557bc3e0d5886de093eeda61376dbad98f1f5e6f9519ae1ff0b3293b5433533a"
+}

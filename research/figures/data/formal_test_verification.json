@@ -1,0 +1,11 @@
+{
+  "status": "PASS",
+  "test_questions": 150,
+  "methods_per_model": 6,
+  "model_method_aggregates": 12,
+  "test_manifest_sha256": "39383a6c70643e2465a65eea19e96714c0695f5a0fe9e7d18e7a1262ddc12c1f",
+  "all_method_id_sets_equal_frozen_test": true,
+  "aggregate_tolerance_against_validated_summary": 1e-12,
+  "bootstrap_seed": 4812026,
+  "bootstrap_resamples": 2000
+}

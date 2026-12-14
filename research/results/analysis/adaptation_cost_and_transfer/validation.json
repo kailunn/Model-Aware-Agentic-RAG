@@ -1,0 +1,52 @@
+{
+  "status": "PASS",
+  "reverse_transfer": {
+    "MiniLM": {
+      "mean_f1": 0.40373333333333333,
+      "mean_em": 0.29333333333333333,
+      "mean_retrieval_calls": 8.986666666666666,
+      "mean_llm_calls": 9.966666666666667,
+      "mean_input_tokens": 30195.5,
+      "mean_output_tokens": 320.94,
+      "mean_total_tokens": 30516.44,
+      "mean_recorded_strategy_latency_seconds": 16.938747984466694,
+      "selection_counts": {
+        "C": 141,
+        "A": 6,
+        "B": 3
+      },
+      "config_id": "k10_uniform",
+      "decisions_equal_donor": true
+    },
+    "T5 Probability": {
+      "mean_f1": 0.3721333333333333,
+      "mean_em": 0.26,
+      "mean_retrieval_calls": 6.76,
+      "mean_llm_calls": 7.76,
+      "mean_input_tokens": 23064.993333333332,
+      "mean_output_tokens": 254.95333333333335,
+      "mean_total_tokens": 23319.946666666667,
+      "mean_recorded_strategy_latency_seconds": 13.276225438913348,
+      "selection_counts": {
+        "C": 105,
+        "A": 45
+      },
+      "config_id": "cosine_k10_inverse_distance",
+      "decisions_equal_donor": true
+    }
+  },
+  "break_even": {
+    "rows": 16,
+    "finite": 8,
+    "no_finite_break_even": 8,
+    "formula_recomputed": true
+  },
+  "checks": [
+    "150 unique frozen Test IDs in manifest order",
+    "reverse-transfer decisions byte-for-byte strategy-equal to 31B donor outputs",
+    "31B Validation-selected configuration IDs preserved",
+    "12B target model identity verified",
+    "F1/EM/calls/tokens/latency independently re-aggregated",
+    "break-even formula and ceiling independently recomputed"
+  ]
+}

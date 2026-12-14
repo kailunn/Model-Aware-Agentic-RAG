@@ -1,0 +1,23 @@
+{
+  "k": 5,
+  "weighting": "uniform",
+  "epsilon": 1e-06,
+  "zero_tolerance": 1e-10,
+  "config_id": "k5_uniform",
+  "selection_split": "validation",
+  "selection_questions": 25,
+  "primary_criterion": "highest mean validation answer F1",
+  "tie_breakers": [
+    "lower mean validation retrieval calls",
+    "uniform before inverse_distance",
+    "smaller K"
+  ],
+  "best_uniform_config_id": "k5_uniform",
+  "best_inverse_distance_config_id": "k5_inverse_distance",
+  "strategy_tie_order": [
+    "A",
+    "B",
+    "C"
+  ],
+  "distance": "cosine_distance=1-dot(normalized_embeddings)"
+}

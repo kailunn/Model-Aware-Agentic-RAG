@@ -1,0 +1,382 @@
+{
+  "status": "COMPLETE",
+  "analysis_scope": "cached offline analysis; no LLM inference or model training",
+  "units": {
+    "tokens": "reported input/output token counts; not USD or energy",
+    "latency": "sum/mean of recorded per-question inference latency; not observed wall-clock runtime",
+    "router_overhead": "local CPU timing audits, separately added for latency break-even"
+  },
+  "adaptation_totals": {
+    "gemma12b": {
+      "llm_api_calls": 642.0,
+      "retrieval_calls": 542.0,
+      "input_tokens": 1879085.0,
+      "output_tokens": 23290.0,
+      "total_tokens": 1902375.0,
+      "latency_seconds": 1122.445031704
+    },
+    "gemma31b": {
+      "llm_api_calls": 535.0,
+      "retrieval_calls": 435.0,
+      "input_tokens": 1547537.0,
+      "output_tokens": 27902.0,
+      "total_tokens": 1575439.0,
+      "latency_seconds": 1191.7816689260137
+    }
+  },
+  "router_timing": {
+    "gemma12b": {
+      "minilm_embedding_seconds_per_question": 0.0007793760548035303,
+      "minilm_knn_seconds_per_question": 3.2355109229683876e-05,
+      "minilm_total_seconds_per_question": 0.0008117311640332142,
+      "t5_feature_seconds_per_question": 0.007091798605397343,
+      "t5_knn_seconds_per_question": 6.237999846537908e-05,
+      "t5_knn_total_seconds_per_question": 0.007154178603862723,
+      "t5_feature_timing_source": "gemma12b shared frozen probability extraction benchmark"
+    },
+    "gemma31b": {
+      "minilm_embedding_seconds_per_question": 0.0008917758334428072,
+      "minilm_knn_seconds_per_question": 3.1188442682226495e-05,
+      "minilm_total_seconds_per_question": 0.0009229642761250337,
+      "t5_feature_seconds_per_question": 0.007091798605397343,
+      "t5_knn_seconds_per_question": 6.855389103293418e-05,
+      "t5_knn_total_seconds_per_question": 0.007160352496430277,
+      "t5_feature_timing_source": "gemma12b shared frozen probability extraction benchmark"
+    }
+  },
+  "break_even": [
+    {
+      "model": "gemma12b",
+      "method": "MiniLM-KNN",
+      "baseline": "Always C",
+      "metric": "total_tokens",
+      "adaptation_cost": 1902375.0,
+      "baseline_per_question": 32190.386666666665,
+      "method_per_question_including_router": 22710.333333333332,
+      "per_question_saving": 9480.053333333333,
+      "break_even_exact": 200.6713394017474,
+      "break_even_queries_ceiling": 201,
+      "status": "finite"
+    },
+    {
+      "model": "gemma12b",
+      "method": "MiniLM-KNN",
+      "baseline": "Always C",
+      "metric": "latency_seconds",
+      "adaptation_cost": 1122.445031704,
+      "baseline_per_question": 17.865441538073355,
+      "method_per_question_including_router": 12.596642378104047,
+      "per_question_saving": 5.2687991599693085,
+      "break_even_exact": 213.03621520288476,
+      "break_even_queries_ceiling": 214,
+      "status": "finite"
+    },
+    {
+      "model": "gemma12b",
+      "method": "MiniLM-KNN",
+      "baseline": "T5 Direct",
+      "metric": "total_tokens",
+      "adaptation_cost": 1902375.0,
+      "baseline_per_question": 9054.713333333333,
+      "method_per_question_including_router": 22710.333333333332,
+      "per_question_saving": -13655.619999999999,
+      "break_even_exact": null,
+      "break_even_queries_ceiling": null,
+      "status": "no_finite_break_even"
+    },
+    {
+      "model": "gemma12b",
+      "method": "MiniLM-KNN",
+      "baseline": "T5 Direct",
+      "metric": "latency_seconds",
+      "adaptation_cost": 1122.445031704,
+      "baseline_per_question": 5.327061701332076,
+      "method_per_question_including_router": 12.596642378104047,
+      "per_question_saving": -7.269580676771971,
+      "break_even_exact": null,
+      "break_even_queries_ceiling": null,
+      "status": "no_finite_break_even"
+    },
+    {
+      "model": "gemma12b",
+      "method": "T5 Probability-KNN",
+      "baseline": "Always C",
+      "metric": "total_tokens",
+      "adaptation_cost": 1902375.0,
+      "baseline_per_question": 32190.386666666665,
+      "method_per_question_including_router": 28871.9,
+      "per_question_saving": 3318.486666666664,
+      "break_even_exact": 573.2658259889553,
+      "break_even_queries_ceiling": 574,
+      "status": "finite"
+    },
+    {
+      "model": "gemma12b",
+      "method": "T5 Probability-KNN",
+      "baseline": "Always C",
+      "metric": "latency_seconds",
+      "adaptation_cost": 1122.445031704,
+      "baseline_per_question": 17.865441538073355,
+      "method_per_question_including_router": 16.191559811390544,
+      "per_question_saving": 1.6738817266828114,
+      "break_even_exact": 670.5641227880465,
+      "break_even_queries_ceiling": 671,
+      "status": "finite"
+    },
+    {
+      "model": "gemma12b",
+      "method": "T5 Probability-KNN",
+      "baseline": "T5 Direct",
+      "metric": "total_tokens",
+      "adaptation_cost": 1902375.0,
+      "baseline_per_question": 9054.713333333333,
+      "method_per_question_including_router": 28871.9,
+      "per_question_saving": -19817.18666666667,
+      "break_even_exact": null,
+      "break_even_queries_ceiling": null,
+      "status": "no_finite_break_even"
+    },
+    {
+      "model": "gemma12b",
+      "method": "T5 Probability-KNN",
+      "baseline": "T5 Direct",
+      "metric": "latency_seconds",
+      "adaptation_cost": 1122.445031704,
+      "baseline_per_question": 5.327061701332076,
+      "method_per_question_including_router": 16.191559811390544,
+      "per_question_saving": -10.864498110058468,
+      "break_even_exact": null,
+      "break_even_queries_ceiling": null,
+      "status": "no_finite_break_even"
+    },
+    {
+      "model": "gemma31b",
+      "method": "MiniLM-KNN",
+      "baseline": "Always C",
+      "metric": "total_tokens",
+      "adaptation_cost": 1575439.0,
+      "baseline_per_question": 26942.506666666668,
+      "method_per_question_including_router": 25417.97333333333,
+      "per_question_saving": 1524.5333333333365,
+      "break_even_exact": 1033.3909830330572,
+      "break_even_queries_ceiling": 1034,
+      "status": "finite"
+    },
+    {
+      "model": "gemma31b",
+      "method": "MiniLM-KNN",
+      "baseline": "Always C",
+      "metric": "latency_seconds",
+      "adaptation_cost": 1191.7816689260137,
+      "baseline_per_question": 21.018629693479742,
+      "method_per_question_including_router": 20.086943311275874,
+      "per_question_saving": 0.9316863822038677,
+      "break_even_exact": 1279.1661353973006,
+      "break_even_queries_ceiling": 1280,
+      "status": "finite"
+    },
+    {
+      "model": "gemma31b",
+      "method": "MiniLM-KNN",
+      "baseline": "T5 Direct",
+      "metric": "total_tokens",
+      "adaptation_cost": 1575439.0,
+      "baseline_per_question": 8085.426666666666,
+      "method_per_question_including_router": 25417.97333333333,
+      "per_question_saving": -17332.546666666665,
+      "break_even_exact": null,
+      "break_even_queries_ceiling": null,
+      "status": "no_finite_break_even"
+    },
+    {
+      "model": "gemma31b",
+      "method": "MiniLM-KNN",
+      "baseline": "T5 Direct",
+      "metric": "latency_seconds",
+      "adaptation_cost": 1191.7816689260137,
+      "baseline_per_question": 5.666003760078543,
+      "method_per_question_including_router": 20.086943311275874,
+      "per_question_saving": -14.420939551197332,
+      "break_even_exact": null,
+      "break_even_queries_ceiling": null,
+      "status": "no_finite_break_even"
+    },
+    {
+      "model": "gemma31b",
+      "method": "T5 Probability-KNN",
+      "baseline": "Always C",
+      "metric": "total_tokens",
+      "adaptation_cost": 1575439.0,
+      "baseline_per_question": 26942.506666666668,
+      "method_per_question_including_router": 19460.673333333332,
+      "per_question_saving": 7481.833333333336,
+      "break_even_exact": 210.5685772203782,
+      "break_even_queries_ceiling": 211,
+      "status": "finite"
+    },
+    {
+      "model": "gemma31b",
+      "method": "T5 Probability-KNN",
+      "baseline": "Always C",
+      "metric": "latency_seconds",
+      "adaptation_cost": 1191.7816689260137,
+      "baseline_per_question": 21.018629693479742,
+      "method_per_question_including_router": 15.873996097642898,
+      "per_question_saving": 5.144633595836844,
+      "break_even_exact": 231.65530581039454,
+      "break_even_queries_ceiling": 232,
+      "status": "finite"
+    },
+    {
+      "model": "gemma31b",
+      "method": "T5 Probability-KNN",
+      "baseline": "T5 Direct",
+      "metric": "total_tokens",
+      "adaptation_cost": 1575439.0,
+      "baseline_per_question": 8085.426666666666,
+      "method_per_question_including_router": 19460.673333333332,
+      "per_question_saving": -11375.246666666666,
+      "break_even_exact": null,
+      "break_even_queries_ceiling": null,
+      "status": "no_finite_break_even"
+    },
+    {
+      "model": "gemma31b",
+      "method": "T5 Probability-KNN",
+      "baseline": "T5 Direct",
+      "metric": "latency_seconds",
+      "adaptation_cost": 1191.7816689260137,
+      "baseline_per_question": 5.666003760078543,
+      "method_per_question_including_router": 15.873996097642898,
+      "per_question_saving": -10.207992337564356,
+      "break_even_exact": null,
+      "break_even_queries_ceiling": null,
+      "status": "no_finite_break_even"
+    }
+  ],
+  "transfer_bootstrap": {
+    "forward": {
+      "seed": 4812026,
+      "resamples": 2000,
+      "method": "paired question-level percentile bootstrap",
+      "comparisons": {
+        "MiniLM-KNN 12B-memory transfer minus Always C": {
+          "mean_difference": -0.046066666666666665,
+          "ci95_percentile": [
+            -0.076675,
+            -0.01866333333333335
+          ]
+        },
+        "MiniLM-KNN 12B-memory transfer minus MiniLM-KNN 31B-specific memory": {
+          "mean_difference": -0.05173333333333333,
+          "ci95_percentile": [
+            -0.08547333333333333,
+            -0.022328333333333363
+          ]
+        },
+        "MiniLM-KNN 12B-memory transfer minus T5 Probability-KNN 31B-specific memory": {
+          "mean_difference": -0.03306666666666667,
+          "ci95_percentile": [
+            -0.09340999999999998,
+            0.023336666666666644
+          ]
+        },
+        "T5 Probability-KNN 12B-memory transfer minus Always C": {
+          "mean_difference": -0.02,
+          "ci95_percentile": [
+            -0.044,
+            -0.002666666666666667
+          ]
+        },
+        "T5 Probability-KNN 12B-memory transfer minus MiniLM-KNN 31B-specific memory": {
+          "mean_difference": -0.025666666666666667,
+          "ci95_percentile": [
+            -0.055,
+            -0.002666666666666667
+          ]
+        },
+        "T5 Probability-KNN 12B-memory transfer minus T5 Probability-KNN 31B-specific memory": {
+          "mean_difference": -0.007000000000000002,
+          "ci95_percentile": [
+            -0.06287166666666667,
+            0.04673666666666665
+          ]
+        }
+      }
+    },
+    "reverse": {
+      "seed": 4812026,
+      "resamples": 2000,
+      "method": "paired question-level percentile bootstrap",
+      "comparisons": {
+        "MiniLM-KNN 31B-memory transfer minus Always C": {
+          "mean_difference": 0.012799999999999999,
+          "ci95_percentile": [
+            -0.013333333333333334,
+            0.038933333333333334
+          ]
+        },
+        "MiniLM-KNN 31B-memory transfer minus MiniLM-KNN 12B-specific memory": {
+          "mean_difference": 0.049266666666666674,
+          "ci95_percentile": [
+            0.007330000000000001,
+            0.09353999999999997
+          ]
+        },
+        "MiniLM-KNN 31B-memory transfer minus T5 Probability-KNN 12B-specific memory": {
+          "mean_difference": 0.016,
+          "ci95_percentile": [
+            -0.003466666666666667,
+            0.0416
+          ]
+        },
+        "T5 Probability-KNN 31B-memory transfer minus Always C": {
+          "mean_difference": -0.0188,
+          "ci95_percentile": [
+            -0.06826666666666667,
+            0.0314
+          ]
+        },
+        "T5 Probability-KNN 31B-memory transfer minus MiniLM-KNN 12B-specific memory": {
+          "mean_difference": 0.017666666666666667,
+          "ci95_percentile": [
+            -0.044199999999999996,
+            0.08140499999999998
+          ]
+        },
+        "T5 Probability-KNN 31B-memory transfer minus T5 Probability-KNN 12B-specific memory": {
+          "mean_difference": -0.015600000000000003,
+          "ci95_percentile": [
+            -0.06740666666666667,
+            0.03726833333333332
+          ]
+        }
+      }
+    }
+  },
+  "source_sha256": {
+    "gemma12b:ab_results": "a85fd6875761c2db02276e9214e94026aeb4886ddf45a82d7cd311e8c54a03a1",
+    "gemma12b:c_results": "c7104a61d23ada535605527ae120a0a85ee5dcf62d21dff8cc2b1070719ac193",
+    "gemma12b:paired_abc": "b8c9b5e71cfee81233fc3fb857b01008c299ce6cdd8027f6234c619f4a02510b",
+    "gemma12b:split_metadata": "725ff6f37647cb511897395ce9420f2738bb872201109e165f5065a6a38ee6f6",
+    "gemma12b:inference_calibration": "0917e208cdaea7a429e3f922a12557c93982ccf1b1a1ab83f89df3ae67e9f585",
+    "gemma12b:inference_validation": "bcffb56de3a6b15eb0b138c0c007ce320334b0c1749c634e293058f1e8f5bbe1",
+    "gemma12b:inference_test": "39383a6c70643e2465a65eea19e96714c0695f5a0fe9e7d18e7a1262ddc12c1f",
+    "gemma31b:ab_results": "e93623c40767fd693f843953fe6d1860bfb52e4b4bc9baaab0affff79719899b",
+    "gemma31b:c_results": "557bc3e0d5886de093eeda61376dbad98f1f5e6f9519ae1ff0b3293b5433533a",
+    "gemma31b:paired_abc": "90cc44d5ba2302fd0e0e51e78c77aca4ca84abfeff08aa0c061a863f78052449",
+    "gemma31b:split_metadata": "725ff6f37647cb511897395ce9420f2738bb872201109e165f5065a6a38ee6f6",
+    "gemma31b:inference_calibration": "0917e208cdaea7a429e3f922a12557c93982ccf1b1a1ab83f89df3ae67e9f585",
+    "gemma31b:inference_validation": "bcffb56de3a6b15eb0b138c0c007ce320334b0c1749c634e293058f1e8f5bbe1",
+    "gemma31b:inference_test": "39383a6c70643e2465a65eea19e96714c0695f5a0fe9e7d18e7a1262ddc12c1f",
+    "reverse_transfer_summary": "afba323a592f6351f0e14c978b69e7db24650983dde0da370505eb9070a8f881",
+    "forward_transfer_summary": "c290f46c87ddd4a51ee04bdef87d1d583261addcf5732dc3a5c744f7af84a9e1"
+  },
+  "assumptions": [
+    "The 50-question A/B/C calibration outcome collection is charged once per target model.",
+    "Frozen question features are model-independent and shared; encoder training/download cost is not charged again per target model.",
+    "Token break-even adds no token cost for local feature extraction/KNN.",
+    "Latency break-even adds measured local router overhead per online question.",
+    "Summed recorded latency is an inference-time-equivalent estimate, not parallelized wall-clock runtime."
+  ]
+}

@@ -1,0 +1,9 @@
+group,count,role
+Released FLAN-T5-XXL silver labels,515,classifier_source
+Excluded overlap with frozen protocol,123,excluded
+Eligible non-overlapping silver labels,392,classifier_source
+Classifier training,313,classifier_training
+Classifier validation,79,classifier_validation
+Router calibration,50,frozen_routing
+Router validation,25,frozen_routing
+Held-out Test,150,frozen_routing

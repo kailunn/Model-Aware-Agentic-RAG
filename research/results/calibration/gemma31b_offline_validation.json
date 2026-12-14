@@ -1,0 +1,30 @@
+{
+  "status": "PASS",
+  "model_id": "google/gemma-4-31B-it-qat-w4a16-ct",
+  "input_records": {
+    "questions": 225,
+    "strategy_records": 675,
+    "calibration": 150,
+    "validation": 75,
+    "test": 450
+  },
+  "output_predictions": {
+    "minilm": 150,
+    "direct": 150,
+    "probability_knn": 150,
+    "minilm_transfer": 150,
+    "probability_transfer": 150
+  },
+  "selected_configs": {
+    "minilm": "k10_uniform",
+    "t5_probability": "cosine_k10_inverse_distance"
+  },
+  "checks": [
+    "exact frozen manifest alignment and complete A/B/C outcomes",
+    "question-level routed F1/EM joins",
+    "frozen T5 feature byte equality and direct argmax decisions",
+    "Validation-only hyperparameter selection reproduction",
+    "unchanged donor decisions in transfer evaluation",
+    "source hashes unchanged during validation"
+  ]
+}

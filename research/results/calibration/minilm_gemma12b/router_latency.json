@@ -1,0 +1,17 @@
+{
+  "device": "cpu",
+  "hardware": {
+    "machine": "arm64",
+    "processor": "arm",
+    "platform": "macOS-26.5.2-arm64-arm-64bit"
+  },
+  "repeats": 5,
+  "batch_size": 150,
+  "mean_embedding_seconds_per_question": 0.0007793760548035303,
+  "median_embedding_seconds_per_question": 0.0007782208329687516,
+  "mean_knn_seconds_per_question": 3.2355109229683876e-05,
+  "median_knn_seconds_per_question": 3.2481386636694275e-05,
+  "mean_total_router_seconds_per_question": 0.0008117311640332142,
+  "decision_hash": "a03bb71690d3f2de44f9a5e1ffdb101a12945d4d9c2abf0a1bbff9d72ac7e627",
+  "note": "Offline router-only benchmark; recorded strategy latency is looked up separately and is not live end-to-end production latency."
+}

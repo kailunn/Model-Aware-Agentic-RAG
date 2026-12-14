@@ -1,0 +1,22 @@
+{
+  "k": 10,
+  "weighting": "uniform",
+  "metric": "euclidean",
+  "epsilon": 1e-06,
+  "zero_tolerance": 1e-10,
+  "config_id": "euclidean_k10_uniform",
+  "selection_split": "validation",
+  "selection_questions": 25,
+  "primary_criterion": "highest mean validation answer F1",
+  "tie_breakers": [
+    "lower validation retrieval calls",
+    "euclidean then cosine then Jensen-Shannon",
+    "uniform then inverse-distance",
+    "smaller K"
+  ],
+  "strategy_tie_order": [
+    "A",
+    "B",
+    "C"
+  ]
+}

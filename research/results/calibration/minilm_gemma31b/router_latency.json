@@ -1,0 +1,17 @@
+{
+  "device": "cpu",
+  "hardware": {
+    "machine": "arm64",
+    "processor": "arm",
+    "platform": "macOS-26.5.2-arm64-arm-64bit"
+  },
+  "repeats": 5,
+  "batch_size": 150,
+  "mean_embedding_seconds_per_question": 0.0008917758334428072,
+  "median_embedding_seconds_per_question": null,
+  "mean_knn_seconds_per_question": 3.1188442682226495e-05,
+  "median_knn_seconds_per_question": 3.085111267864704e-05,
+  "mean_total_router_seconds_per_question": 0.0009229642761250337,
+  "decision_hash": "8c777a1e98ee5ce2bb8f4e0be4e8be796a3c2da9bda1af90dea8c8bb206cda7e",
+  "note": "KNN timing measured now on reused embeddings; embedding time is the prior frozen-feature benchmark, not a new encoder run. Cached selected-strategy latency is reported separately."
+}

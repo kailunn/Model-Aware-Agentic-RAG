@@ -1,0 +1,22 @@
+{
+  "status": "PASS",
+  "adaptive_rag_archive": "adaptive-rag/data.tar.gz",
+  "archive_sha256": "9c044a3977460040f9cf88128713718f036e551a9571bd4cd7df2861a28c0902",
+  "source_records_reconstructed": false,
+  "released": 515,
+  "excluded": 123,
+  "eligible": 392,
+  "classifier_train": 313,
+  "classifier_validation": 79,
+  "frozen_counts": {
+    "calibration": 50,
+    "validation": 25,
+    "test": 150
+  },
+  "frozen_disjoint": true,
+  "eligible_overlap_with_frozen_ids": 0,
+  "upstream_parts": {
+    "train": 254,
+    "valid": 261
+  }
+}

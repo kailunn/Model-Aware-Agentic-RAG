@@ -1,0 +1,77 @@
+\begin{tikzpicture}[
+  x=1cm,y=1cm,
+  block/.style={draw,rounded corners=2pt,align=center,minimum height=0.78cm,text width=2.35cm,font=\scriptsize,fill=blue!6},
+  memory/.style={block,fill=purple!8,text width=2.8cm},
+  action/.style={block,fill=green!9,text width=2.5cm},
+  arr/.style={-{Latex[length=1.7mm]},semithick},
+  dataarr/.style={arr,dashed,gray!80},
+  region/.style={draw,dashed,rounded corners=4pt,inner sep=5pt},
+  title/.style={font=\bfseries\small,anchor=west,fill=white,inner sep=1.5pt}
+]
+% One-time classifier preparation.
+\node[title] at (-0.15,0.35) {One-time classifier preparation};
+\node[block,fill=orange!10,text width=3.05cm] (silver) at (1.45,-0.58) {Released \textbf{FLAN-T5-XXL-specific}\\A/B/C cheapest-success labels\\313 train + 79 validation};
+\node[block,fill=cyan!8] (finetune) at (4.75,-0.58) {Fine-tune T5-Small\\question $\rightarrow$ A/B/C\\8 epochs};
+\node[block,fill=yellow!12] (frozen) at (7.75,-0.58) {Selected epoch 8\\\textbf{freeze T5-Small}};
+\node[block,fill=blue!3,text width=3.35cm] (sharednote) at (11.35,-0.58) {Shared frozen representations\\MiniLM (384-D) or T5 (3-D)\\\tiny no target-model update to either encoder};
+\draw[arr] (silver) -- (finetune);
+\draw[arr] (finetune) -- (frozen);
+\draw[arr] (frozen) -- (sharednote);
+\begin{scope}[on background layer]
+  \node[region,fit=(silver)(finetune)(frozen)(sharednote),fill=orange!1] {};
+\end{scope}
+
+% Offline target-model calibration.
+\node[title] at (-0.15,-1.60) {Offline target-model calibration (gold scoring is allowed only after fixed-route generation)};
+\node[block] (calq) at (1.35,-2.48) {50 Calibration\\questions $q_i$};
+\node[block,fill=cyan!8] (t5off) at (4.35,-2.48) {Frozen question\\encoder};
+\node[block] (poff) at (7.35,-2.48) {Question-only feature\\$\mathbf r(q_i)=\mathbf z(q_i)$ or $\mathbf p(q_i)$};
+\draw[arr] (calq) -- (t5off);
+\draw[arr] (t5off) -- (poff);
+\draw[dataarr] (frozen.south) |- (t5off.north);
+
+\node[action] (runs12) at (1.35,-3.72) {Gemma 12B fixed runs\\\strategyA, \strategyB, \strategyC\\\tiny score after generation};
+\node[block,fill=red!5] (gain12) at (4.35,-3.72) {$G_B=F1_B-F1_A$\\$G_C=F1_C-F1_A$};
+\node[memory] (mem12) at (7.65,-3.72) {$\mathcal M_{12\mathrm B}$\\12B-specific observed gains\\+ frozen features};
+\draw[arr] (runs12) -- (gain12);
+\draw[arr] (gain12) -- (mem12);
+\draw[dataarr] (poff) -- (mem12);
+
+\node[action] (runs31) at (1.35,-4.92) {Gemma 31B fixed runs\\\strategyA, \strategyB, \strategyC\\\tiny score after generation};
+\node[block,fill=red!5] (gain31) at (4.35,-4.92) {$G_B=F1_B-F1_A$\\$G_C=F1_C-F1_A$};
+\node[memory] (mem31) at (7.65,-4.92) {$\mathcal M_{31\mathrm B}$\\31B-specific observed gains\\+ frozen features};
+\draw[arr] (runs31) -- (gain31);
+\draw[arr] (gain31) -- (mem31);
+\draw[dataarr] (poff.east) -| (mem31.east);
+
+\node[block,fill=blue!3,text width=3.5cm] (contrast) at (11.35,-4.32) {\textbf{Same calibration principle:}\\MiniLM and T5 differ only in $\mathbf r(q)$;\\memories store target-model F1 gains.};
+\begin{scope}[on background layer]
+  \node[region,fit=(calq)(t5off)(poff)(runs12)(gain12)(mem12)(runs31)(gain31)(mem31)(contrast),fill=gray!2] {};
+\end{scope}
+
+% Online target-aware routing.
+\node[title] at (-0.15,-6.02) {Online routing (question text only; no gold answer, F1, or oracle route)};
+\node[block] (newq) at (1.15,-6.92) {Unseen question $q$\\+ target model ID $m$};
+\node[block,fill=cyan!8] (t5on) at (4.05,-6.92) {Frozen MiniLM\\or T5-Small};
+\node[block] (pon) at (6.85,-6.92) {$\mathbf r(q)$};
+\node[block,fill=purple!8] (choosemem) at (9.65,-6.92) {Select $\mathcal M_m$\\(12B or 31B)};
+\node[block,fill=yellow!12] (knn) at (12.55,-6.92) {Shared KNN gain\\regression algorithm};
+\draw[arr] (newq) -- (t5on);
+\draw[arr] (t5on) -- (pon);
+\draw[arr] (pon) -- (choosemem);
+\draw[arr] (choosemem) -- (knn);
+
+\node[block,fill=yellow!12] (pred) at (12.55,-8.12) {$[\widehat G_A=0,\widehat G_B,\widehat G_C]$};
+\node[action] (select) at (9.55,-8.12) {Choose best expected gain\\ties: \strategyA$<$\strategyB$<$\strategyC};
+\node[action] (execute) at (6.45,-8.12) {Execute selected route\\on target LLM $m$};
+\node[block] (answer) at (3.35,-8.12) {Generated answer};
+\draw[arr] (knn) -- (pred);
+\draw[arr] (pred) -- (select);
+\draw[arr] (select) -- (execute);
+\draw[arr] (execute) -- (answer);
+\begin{scope}[on background layer]
+  \node[region,fit=(newq)(t5on)(pon)(choosemem)(knn)(pred)(select)(execute)(answer),fill=green!1] {};
+\end{scope}
+
+\node[font=\scriptsize,align=center,text width=8.8cm,fill=cyan!5,draw,rounded corners=2pt] at (7.35,-9.05) {Target-LLM adaptation replaces $\mathcal M_m$; it does not update either frozen encoder. Gold answers never enter the online path.};
+\end{tikzpicture}

@@ -1,0 +1,43 @@
+{
+  "status": "PASS",
+  "numbered_figures": 5,
+  "rendered_outputs": 6,
+  "formats_per_output": [
+    "svg",
+    "pdf",
+    "png"
+  ],
+  "vector_artwork_contains_embedded_raster": false,
+  "minimum_png_dimensions": [
+    3000,
+    1500
+  ],
+  "checks": [
+    "figure1_method_architecture: SVG native vector/text, one PDF, high-resolution PNG",
+    "figure2_dataset_partition: SVG native vector/text, one PDF, high-resolution PNG",
+    "figure3_training_diagnostics: SVG native vector/text, one PDF, high-resolution PNG",
+    "figure4a_f1_vs_latency: SVG native vector/text, one PDF, high-resolution PNG",
+    "figure4b_f1_vs_retrieval: SVG native vector/text, one PDF, high-resolution PNG",
+    "figure5_break_even: SVG native vector/text, one PDF, high-resolution PNG"
+  ],
+  "output_sha256": {
+    "svg/figure1_method_architecture.svg": "00c5f42801d84de49f9e72f2b3b96e2f1ebf8c9f376e5d13b994581f775f12e9",
+    "pdf/figure1_method_architecture.pdf": "01fc7afd80036fcb4e440e9b9746caea34f5855be0c28b5c2ce50d93f78bb8b8",
+    "png/figure1_method_architecture.png": "cc3cf7e7e77bc5f8a30ea2fc1fc648af5ebc6f740d47c16034e13828ad8c5384",
+    "svg/figure2_dataset_partition.svg": "a00ebb7b62ff79c54173f2381c4001f2c017de8d0cbc94a4debbe5bb5e200513",
+    "pdf/figure2_dataset_partition.pdf": "185ce827b112a1cde8b94fb429b92eecac320afc8214dc340dfe1538757b292b",
+    "png/figure2_dataset_partition.png": "a527339b25c6dcf04f57279a8acac955e27f7021b8d2053a3db2126773418eb5",
+    "svg/figure3_training_diagnostics.svg": "d30bb32cbcf3f7df9fb383f00629c4838112bc19b7ab804cee0f089613c3a186",
+    "pdf/figure3_training_diagnostics.pdf": "6b4d213d109516c06f6539469eff727222ecd8a222981d7b97486de5474babbb",
+    "png/figure3_training_diagnostics.png": "f0a39cff8e220380efb82d72e41a1680d177a829a17280a2c963541c649825a1",
+    "svg/figure4a_f1_vs_latency.svg": "efe1834c112e0ac9e180639882a1b6a71cfeed4a8283969d1ec75d16882f636a",
+    "pdf/figure4a_f1_vs_latency.pdf": "a95a846a0ae682f693040c188eaec3f5bbf4cea1adafc6d290ed053052bee8c7",
+    "png/figure4a_f1_vs_latency.png": "6356b2742ede1364e0b9a3ae5227679703e138d166be3bafd1dcc51591a2db7f",
+    "svg/figure4b_f1_vs_retrieval.svg": "7c3a6c0e147a939d8b52625d915b9268946b8ccf290653c57521c9e0a299e286",
+    "pdf/figure4b_f1_vs_retrieval.pdf": "8968fa2675fd68256b99b73354d1f2ccee0206d4b3affb3cbaf7b92db15f949d",
+    "png/figure4b_f1_vs_retrieval.png": "b782dc5beae3059d30b8fd9b27ba5494540332b6da4c85359814fa47c1e9099a",
+    "svg/figure5_break_even.svg": "d5231325c715fd33a7303a9c7b7fcc5362921ddc363c7c59b5b602f03d4b0abe",
+    "pdf/figure5_break_even.pdf": "68cf975059249f815b25a0de9c383128422c0b22e19c1ee3cf1901286e7fd684",
+    "png/figure5_break_even.png": "a8831c449661c1b101790eece8d6605bd6a6d73b834a5ac2528a4e2eacbf2273"
+  }
+}

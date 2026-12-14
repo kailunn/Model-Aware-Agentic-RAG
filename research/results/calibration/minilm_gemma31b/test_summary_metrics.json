@@ -1,0 +1,190 @@
+{
+  "status": "COMPLETE",
+  "selected_config_id": "k10_uniform",
+  "selected_config": {
+    "k": 10,
+    "weighting": "uniform",
+    "epsilon": 1e-06,
+    "zero_tolerance": 1e-10
+  },
+  "selected_validation_summary": {
+    "questions": 25,
+    "mean_f1": 0.7656000000000001,
+    "mean_em": 0.64,
+    "mean_predicted_gain_B": 0.03711999999999999,
+    "mean_predicted_gain_C": 0.22568000000000002,
+    "selection_counts": {
+      "A": 0,
+      "B": 1,
+      "C": 24
+    },
+    "selection_percent": {
+      "A": 0.0,
+      "B": 4.0,
+      "C": 96.0
+    },
+    "oracle_agreement": 0.84,
+    "mean_routing_regret": 0.0932,
+    "gain_mae": 0.37096,
+    "gain_rmse": 0.4393425087559819,
+    "mean_retrieval_calls": 8.0,
+    "mean_llm_calls": 8.96,
+    "mean_input_tokens": 27143.92,
+    "mean_output_tokens": 354.68,
+    "mean_total_tokens": 27498.6,
+    "mean_recorded_strategy_latency_seconds": 19.27781266787887
+  },
+  "test_by_config": {
+    "k10_uniform": {
+      "questions": 150,
+      "mean_f1": 0.5392666666666667,
+      "mean_em": 0.4266666666666667,
+      "mean_predicted_gain_B": 0.03870666666666666,
+      "mean_predicted_gain_C": 0.2374666666666667,
+      "selection_counts": {
+        "A": 6,
+        "B": 3,
+        "C": 141
+      },
+      "selection_percent": {
+        "A": 4.0,
+        "B": 2.0,
+        "C": 94.0
+      },
+      "oracle_agreement": 0.86,
+      "mean_routing_regret": 0.08839999999999999,
+      "gain_mae": 0.41101999999999994,
+      "gain_rmse": 0.5358928313260654,
+      "mean_retrieval_calls": 7.26,
+      "mean_llm_calls": 8.24,
+      "mean_input_tokens": 25034.906666666666,
+      "mean_output_tokens": 383.06666666666666,
+      "mean_total_tokens": 25417.97333333333,
+      "mean_recorded_strategy_latency_seconds": 20.08602034699975
+    },
+    "k10_inverse_distance": {
+      "questions": 150,
+      "mean_f1": 0.5392666666666667,
+      "mean_em": 0.4266666666666667,
+      "mean_predicted_gain_B": 0.037999512710097196,
+      "mean_predicted_gain_C": 0.23436877138465018,
+      "selection_counts": {
+        "A": 6,
+        "B": 3,
+        "C": 141
+      },
+      "selection_percent": {
+        "A": 4.0,
+        "B": 2.0,
+        "C": 94.0
+      },
+      "oracle_agreement": 0.86,
+      "mean_routing_regret": 0.08839999999999999,
+      "gain_mae": 0.4083998838228228,
+      "gain_rmse": 0.5344068959859444,
+      "mean_retrieval_calls": 7.26,
+      "mean_llm_calls": 8.24,
+      "mean_input_tokens": 25034.906666666666,
+      "mean_output_tokens": 383.06666666666666,
+      "mean_total_tokens": 25417.97333333333,
+      "mean_recorded_strategy_latency_seconds": 20.08602034699975
+    }
+  },
+  "always_baselines": [
+    {
+      "method": "Always A",
+      "config_id": "A",
+      "mean_f1": 0.3402,
+      "mean_em": 0.24666666666666667,
+      "mean_retrieval_calls": 0.0,
+      "mean_llm_calls": 1.0,
+      "mean_input_tokens": 1486.7133333333334,
+      "mean_output_tokens": 48.38666666666666,
+      "mean_total_tokens": 1535.1,
+      "mean_recorded_strategy_latency_seconds": 1.6809114155399998,
+      "delta_f1_vs_A": 0.0,
+      "delta_f1_vs_B": 0.004933333333333401,
+      "delta_f1_vs_C": -0.19340000000000007
+    },
+    {
+      "method": "Always B",
+      "config_id": "B",
+      "mean_f1": 0.3352666666666666,
+      "mean_em": 0.24666666666666667,
+      "mean_retrieval_calls": 1.0,
+      "mean_llm_calls": 1.0,
+      "mean_input_tokens": 3089.18,
+      "mean_output_tokens": 59.72,
+      "mean_total_tokens": 3148.9,
+      "mean_recorded_strategy_latency_seconds": 1.9873861005800033,
+      "delta_f1_vs_A": -0.004933333333333401,
+      "delta_f1_vs_B": 0.0,
+      "delta_f1_vs_C": -0.19833333333333347
+    },
+    {
+      "method": "Always C",
+      "config_id": "C",
+      "mean_f1": 0.5336000000000001,
+      "mean_em": 0.42,
+      "mean_retrieval_calls": 7.72,
+      "mean_llm_calls": 8.72,
+      "mean_input_tokens": 26542.646666666667,
+      "mean_output_tokens": 399.86,
+      "mean_total_tokens": 26942.506666666668,
+      "mean_recorded_strategy_latency_seconds": 21.018629693479742,
+      "delta_f1_vs_A": 0.19340000000000007,
+      "delta_f1_vs_B": 0.19833333333333347,
+      "delta_f1_vs_C": 0.0
+    }
+  ],
+  "bootstrap": {
+    "seed": 4812026,
+    "resamples": 2000,
+    "method": "paired question-level percentile bootstrap",
+    "vs_A": {
+      "mean_difference": 0.19906666666666667,
+      "ci95_percentile": [
+        0.11393333333333333,
+        0.2801449999999999
+      ]
+    },
+    "vs_B": {
+      "mean_difference": 0.20400000000000001,
+      "ci95_percentile": [
+        0.13938666666666666,
+        0.2666816666666666
+      ]
+    },
+    "vs_C": {
+      "mean_difference": 0.005666666666666667,
+      "ci95_percentile": [
+        -0.014333333333333333,
+        0.025666666666666667
+      ]
+    }
+  },
+  "router_latency": {
+    "device": "cpu",
+    "hardware": {
+      "machine": "arm64",
+      "processor": "arm",
+      "platform": "macOS-26.5.2-arm64-arm-64bit"
+    },
+    "repeats": 5,
+    "batch_size": 150,
+    "mean_embedding_seconds_per_question": 0.0008917758334428072,
+    "median_embedding_seconds_per_question": null,
+    "mean_knn_seconds_per_question": 3.1188442682226495e-05,
+    "median_knn_seconds_per_question": 3.085111267864704e-05,
+    "mean_total_router_seconds_per_question": 0.0009229642761250337,
+    "decision_hash": "8c777a1e98ee5ce2bb8f4e0be4e8be796a3c2da9bda1af90dea8c8bb206cda7e",
+    "note": "KNN timing measured now on reused embeddings; embedding time is the prior frozen-feature benchmark, not a new encoder run. Cached selected-strategy latency is reported separately."
+  },
+  "integrity": {
+    "calibration": 50,
+    "validation": 25,
+    "test": 150,
+    "source_hashes_unchanged": true,
+    "decision_repeat_hash": "8c777a1e98ee5ce2bb8f4e0be4e8be796a3c2da9bda1af90dea8c8bb206cda7e"
+  }
+}

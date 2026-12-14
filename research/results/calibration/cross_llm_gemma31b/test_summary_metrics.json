@@ -1,0 +1,232 @@
+{
+  "status": "COMPLETE",
+  "protocol": "Frozen Gemma 12B-selected configuration and 12B gain memory applied to Gemma 31B; no 31B Test tuning.",
+  "donor_model_id": "google/gemma-4-12B-it-qat-w4a16-ct",
+  "target_model_id": "google/gemma-4-31B-it-qat-w4a16-ct",
+  "questions": 150,
+  "source_sha256": {
+    "ab_results": "7279f72b8e1c58481eb3f228dbf1c7aeba1eafe26bd8b8e328a91095d638d0c6",
+    "c_results": "712e7ff478f6f38538b33f4f6518bf0bb9bc77ff12c164dd97bdcfaf341e7243",
+    "paired_abc": "90cc44d5ba2302fd0e0e51e78c77aca4ca84abfeff08aa0c061a863f78052449",
+    "split_metadata": "725ff6f37647cb511897395ce9420f2738bb872201109e165f5065a6a38ee6f6",
+    "inference_calibration": "0917e208cdaea7a429e3f922a12557c93982ccf1b1a1ab83f89df3ae67e9f585",
+    "inference_validation": "bcffb56de3a6b15eb0b138c0c007ce320334b0c1749c634e293058f1e8f5bbe1",
+    "inference_test": "39383a6c70643e2465a65eea19e96714c0695f5a0fe9e7d18e7a1262ddc12c1f",
+    "MiniLM-KNN 12B-memory transfer": "64be49953be6672768e308258ff7f9bb48eab9461c99c5aa8476a83c79e3acda",
+    "T5 Probability-KNN 12B-memory transfer": "ab8a1007ea6e90a70f23b9e593e10c7cd012ebe8a21f1b098974a99bdd421351",
+    "MiniLM-KNN 31B-specific memory": "dbfb476cad217c133e9191d60e890a68c2084a0ce21ca40ce77ac5edaeffe6b8",
+    "T5 Probability-KNN 31B-specific memory": "a7756f5361185ab37a234b1334a0a39d173c5bf1b6f4056d088ab02a43349195"
+  },
+  "methods": {
+    "Always A": {
+      "questions": 150,
+      "mean_f1": 0.3402,
+      "mean_em": 0.24666666666666667,
+      "selection_counts": {
+        "A": 150,
+        "B": 0,
+        "C": 0
+      },
+      "selection_percent": {
+        "A": 100.0,
+        "B": 0.0,
+        "C": 0.0
+      },
+      "oracle_agreement": 0.5933333333333334,
+      "mean_routing_regret": 0.2874666666666667,
+      "mean_retrieval_calls": 0.0,
+      "mean_llm_calls": 1.0,
+      "mean_input_tokens": 1486.7133333333334,
+      "mean_output_tokens": 48.38666666666666,
+      "mean_total_tokens": 1535.1,
+      "mean_recorded_strategy_latency_seconds": 1.6809114155399998
+    },
+    "Always B": {
+      "questions": 150,
+      "mean_f1": 0.3352666666666666,
+      "mean_em": 0.24666666666666667,
+      "selection_counts": {
+        "A": 0,
+        "B": 150,
+        "C": 0
+      },
+      "selection_percent": {
+        "A": 0.0,
+        "B": 100.0,
+        "C": 0.0
+      },
+      "oracle_agreement": 0.6266666666666667,
+      "mean_routing_regret": 0.2924,
+      "mean_retrieval_calls": 1.0,
+      "mean_llm_calls": 1.0,
+      "mean_input_tokens": 3089.18,
+      "mean_output_tokens": 59.72,
+      "mean_total_tokens": 3148.9,
+      "mean_recorded_strategy_latency_seconds": 1.9873861005800033
+    },
+    "Always C": {
+      "questions": 150,
+      "mean_f1": 0.5336000000000001,
+      "mean_em": 0.42,
+      "selection_counts": {
+        "A": 0,
+        "B": 0,
+        "C": 150
+      },
+      "selection_percent": {
+        "A": 0.0,
+        "B": 0.0,
+        "C": 100.0
+      },
+      "oracle_agreement": 0.8533333333333334,
+      "mean_routing_regret": 0.09406666666666667,
+      "mean_retrieval_calls": 7.72,
+      "mean_llm_calls": 8.72,
+      "mean_input_tokens": 26542.646666666667,
+      "mean_output_tokens": 399.86,
+      "mean_total_tokens": 26942.506666666668,
+      "mean_recorded_strategy_latency_seconds": 21.018629693479742
+    },
+    "MiniLM-KNN 31B-specific memory": {
+      "questions": 150,
+      "mean_f1": 0.5392666666666667,
+      "mean_em": 0.4266666666666667,
+      "selection_counts": {
+        "A": 6,
+        "B": 3,
+        "C": 141
+      },
+      "selection_percent": {
+        "A": 4.0,
+        "B": 2.0,
+        "C": 94.0
+      },
+      "oracle_agreement": 0.86,
+      "mean_routing_regret": 0.08839999999999999,
+      "mean_retrieval_calls": 7.26,
+      "mean_llm_calls": 8.24,
+      "mean_input_tokens": 25034.906666666666,
+      "mean_output_tokens": 383.06666666666666,
+      "mean_total_tokens": 25417.97333333333,
+      "mean_recorded_strategy_latency_seconds": 20.08602034699975
+    },
+    "T5 Probability-KNN 31B-specific memory": {
+      "questions": 150,
+      "mean_f1": 0.5206000000000001,
+      "mean_em": 0.4066666666666667,
+      "selection_counts": {
+        "A": 45,
+        "B": 0,
+        "C": 105
+      },
+      "selection_percent": {
+        "A": 30.0,
+        "B": 0.0,
+        "C": 70.0
+      },
+      "oracle_agreement": 0.8333333333333334,
+      "mean_routing_regret": 0.10706666666666668,
+      "mean_retrieval_calls": 5.453333333333333,
+      "mean_llm_calls": 6.453333333333333,
+      "mean_input_tokens": 19165.866666666665,
+      "mean_output_tokens": 294.8066666666667,
+      "mean_total_tokens": 19460.673333333332,
+      "mean_recorded_strategy_latency_seconds": 15.866835745146467
+    },
+    "MiniLM-KNN 12B-memory transfer": {
+      "questions": 150,
+      "mean_f1": 0.4875333333333333,
+      "mean_em": 0.38,
+      "selection_counts": {
+        "A": 13,
+        "B": 35,
+        "C": 102
+      },
+      "selection_percent": {
+        "A": 8.666666666666666,
+        "B": 23.333333333333332,
+        "C": 68.0
+      },
+      "oracle_agreement": 0.7866666666666666,
+      "mean_routing_regret": 0.14013333333333333,
+      "mean_retrieval_calls": 5.493333333333333,
+      "mean_llm_calls": 6.26,
+      "mean_input_tokens": 18905.58,
+      "mean_output_tokens": 305.0,
+      "mean_total_tokens": 19210.58,
+      "mean_recorded_strategy_latency_seconds": 13.876245905353004
+    },
+    "T5 Probability-KNN 12B-memory transfer": {
+      "questions": 150,
+      "mean_f1": 0.5136,
+      "mean_em": 0.4,
+      "selection_counts": {
+        "A": 7,
+        "B": 9,
+        "C": 134
+      },
+      "selection_percent": {
+        "A": 4.666666666666667,
+        "B": 6.0,
+        "C": 89.33333333333333
+      },
+      "oracle_agreement": 0.8266666666666667,
+      "mean_routing_regret": 0.11406666666666666,
+      "mean_retrieval_calls": 6.886666666666667,
+      "mean_llm_calls": 7.826666666666667,
+      "mean_input_tokens": 23755.873333333333,
+      "mean_output_tokens": 362.81333333333333,
+      "mean_total_tokens": 24118.68666666667,
+      "mean_recorded_strategy_latency_seconds": 17.053818585626395
+    }
+  },
+  "bootstrap": {
+    "seed": 4812026,
+    "resamples": 2000,
+    "method": "paired question-level percentile bootstrap",
+    "comparisons": {
+      "MiniLM-KNN 12B-memory transfer minus Always C": {
+        "mean_difference": -0.046066666666666665,
+        "ci95_percentile": [
+          -0.076675,
+          -0.01866333333333335
+        ]
+      },
+      "MiniLM-KNN 12B-memory transfer minus MiniLM-KNN 31B-specific memory": {
+        "mean_difference": -0.05173333333333333,
+        "ci95_percentile": [
+          -0.08547333333333333,
+          -0.022328333333333363
+        ]
+      },
+      "MiniLM-KNN 12B-memory transfer minus T5 Probability-KNN 31B-specific memory": {
+        "mean_difference": -0.03306666666666667,
+        "ci95_percentile": [
+          -0.09340999999999998,
+          0.023336666666666644
+        ]
+      },
+      "T5 Probability-KNN 12B-memory transfer minus Always C": {
+        "mean_difference": -0.02,
+        "ci95_percentile": [
+          -0.044,
+          -0.002666666666666667
+        ]
+      },
+      "T5 Probability-KNN 12B-memory transfer minus MiniLM-KNN 31B-specific memory": {
+        "mean_difference": -0.025666666666666667,
+        "ci95_percentile": [
+          -0.055,
+          -0.002666666666666667
+        ]
+      },
+      "T5 Probability-KNN 12B-memory transfer minus T5 Probability-KNN 31B-specific memory": {
+        "mean_difference": -0.007000000000000002,
+        "ci95_percentile": [
+          -0.06287166666666667,
+          0.04673666666666665
+        ]
+      }
+    }
+  }
+}
